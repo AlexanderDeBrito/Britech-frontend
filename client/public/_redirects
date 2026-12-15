@@ -1,2 +1,10 @@
-# Um domínio canônico só: evita conteúdo duplicado entre www e apex.
-https://www.britechsolucoes.com/*  https://britechsolucoes.com/:splat  301!
+# Cloudflare Pages: redirecionamentos por caminho.
+#
+# O redirecionamento de www.britechsolucoes.com para britechsolucoes.com NÃO
+# pode ficar aqui: no Cloudflare Pages este arquivo só aceita caminhos
+# relativos (/antigo /novo 301), nunca um domínio inteiro na origem. A regra
+# que estava aqui era do formato do Netlify e era ignorada.
+#
+# O redirecionamento do www se faz no painel do Cloudflare (Regras > Regras de
+# redirecionamento, ou Bulk Redirects), com o www apontado no DNS:
+# www.britechsolucoes.com/* -> https://britechsolucoes.com/${1}, 301.
