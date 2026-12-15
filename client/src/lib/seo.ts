@@ -13,7 +13,7 @@ export const SITE = {
   locale: 'pt_BR',
   lang: 'pt-BR',
   ogImage: '/og-image.png',
-  themeColor: '#0B1220',
+  themeColor: '#090B10',
   foundingYear: '2023',
   city: 'Blumenau',
   region: 'SC',

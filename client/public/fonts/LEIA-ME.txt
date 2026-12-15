@@ -1,0 +1,11 @@
+Fontes servidas pelo próprio site (sem Google Fonts), só o subconjunto latino,
+que cobre o português (á, ã, ç, é, õ…).
+
+- plus-jakarta-sans-latin.woff2  Plus Jakarta Sans (títulos)      @fontsource-variable/plus-jakarta-sans 5.3.1
+- inter-latin.woff2              Inter (texto)                    @fontsource-variable/inter 5.3.2
+- jetbrains-mono-latin.woff2     JetBrains Mono (etiquetas, 01…)  @fontsource-variable/jetbrains-mono 5.3.1
+
+As três são fontes variáveis (um arquivo cobre todos os pesos) e têm a licença
+SIL Open Font License 1.1, que permite usar e distribuir junto com o site.
+As declarações @font-face ficam em client/src/index.css e o preload em
+client/index.html.
