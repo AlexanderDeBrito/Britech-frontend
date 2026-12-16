@@ -9,7 +9,7 @@ export const SITE = {
   url: 'https://britechsolucoes.com',
   name: 'Britech',
   legalName: 'Britech Soluções',
-  tagline: 'Construímos software — para a sua empresa e para o mercado.',
+  tagline: 'Sistemas, sites e automações com IA para pequenas e médias empresas.',
   locale: 'pt_BR',
   lang: 'pt-BR',
   ogImage: '/og-image.png',
@@ -66,24 +66,24 @@ const AREA_SERVED = [{ '@type': 'Country', name: 'Brasil' }];
 
 export const SERVICES_CATALOG = [
   {
+    name: 'Sistemas sob medida',
+    description:
+      'Sistemas web feitos do jeito que a empresa trabalha: pedidos, orçamentos, agenda, atendimento, estoque, financeiro e painéis, integrados ao WhatsApp e a meios de pagamento.',
+  },
+  {
+    name: 'Criação de sites',
+    description:
+      'Sites e páginas de campanha rápidos, fáceis de achar no Google e feitos para virar conversa no WhatsApp, com medição da origem de cada contato.',
+  },
+  {
+    name: 'Automações com IA',
+    description:
+      'Atendimento, triagem e tarefas repetitivas feitos por IA que segue as regras da empresa, não inventa resposta e passa para uma pessoa quando precisa.',
+  },
+  {
     name: 'Implantação do DAG — Desenvolvimento Autônomo Governado',
     description:
-      'Agentes de IA executam a tarefa inteira (especificação, código, 4 revisões independentes, deploy e testes com revert automático) e as pessoas decidem nos gates.',
-  },
-  {
-    name: 'Arquitetura de SaaS e sistemas B2B',
-    description:
-      'Modelo de dados, isolamento entre clientes, autenticação e permissões e escalabilidade tratados como decisões de negócio: crescer sem reescrever.',
-  },
-  {
-    name: 'Integrações e pagamentos',
-    description:
-      'WhatsApp (API oficial), meios de pagamento, sistemas regulados e APIs de parceiros com confiabilidade, rastreabilidade e menos operação manual.',
-  },
-  {
-    name: 'Infraestrutura em nuvem e custos',
-    description:
-      'Revisão de arquitetura, observabilidade e FinOps para que a conta da nuvem acompanhe a receita, não o contrário.',
+      'Para times de tecnologia: agentes de IA executam a tarefa inteira (especificação, código, 4 revisões independentes, deploy e testes com revert automático) e as pessoas decidem nos gates.',
   },
 ];
 
@@ -99,6 +99,7 @@ export function founderNode(): Record<string, unknown> {
       'Arquitetura de software',
       'SaaS B2B',
       'Desenvolvimento acelerado por IA',
+      'Automação com IA',
       'Sistemas de pagamento',
     ],
   };
@@ -113,7 +114,7 @@ export function organizationNode(): Record<string, unknown> {
     legalName: SITE.legalName,
     url: SITE.url,
     description:
-      'Empresa de desenvolvimento de software de Blumenau (SC), com duas frentes: consultoria de arquitetura e desenvolvimento acelerado por IA para quem constrói SaaS e produtos B2B, com o DAG (Desenvolvimento Autônomo Governado) como método, e produtos próprios, como o Razão, assistente de lançamentos de extrato para escritórios contábeis.',
+      'Empresa de desenvolvimento de software de Blumenau (SC) que cria sistemas, sites e automações com IA para pequenas e médias empresas, com IA que segue regra, não inventa e chama o time quando precisa. Também implanta o DAG (Desenvolvimento Autônomo Governado) em times de tecnologia e desenvolve o Razão, assistente de lançamentos de extrato para escritórios contábeis.',
     slogan: SITE.tagline,
     foundingDate: SITE.foundingYear,
     founder: { '@id': FOUNDER_ID },
@@ -153,7 +154,7 @@ export function organizationNode(): Record<string, unknown> {
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Consultoria e produtos da Britech',
+      name: 'Serviços e produtos da Britech',
       itemListElement: [
         ...SERVICES_CATALOG.map((s) => ({
           '@type': 'Offer',
@@ -180,7 +181,7 @@ export function websiteNode(): Record<string, unknown> {
     '@id': WEBSITE_ID,
     url: SITE.url,
     name: SITE.name,
-    description: `${SITE.name} — empresa de desenvolvimento de software: consultoria para SaaS e B2B e produtos próprios.`,
+    description: `${SITE.name}: sistemas, sites e automações com IA para pequenas e médias empresas.`,
     publisher: { '@id': ORGANIZATION_ID },
     inLanguage: SITE.lang,
   };
@@ -288,22 +289,22 @@ const page = (
 export const PAGES: Record<string, PageSeo> = {
   '/': {
     path: '/',
-    title: 'Britech — Desenvolvimento de software: consultoria e produtos',
+    title: 'Britech: sistemas, sites e automações com IA em Blumenau',
     description:
-      'Empresa de software de Blumenau (SC): consultoria de arquitetura e desenvolvimento com IA para SaaS e B2B, e produtos próprios para escritórios contábeis.',
+      'Sistemas sob medida, sites e automações com IA para pequenas e médias empresas. IA que segue regra, não inventa e chama o time. Diagnóstico grátis.',
     keywords: [
-      'empresa de desenvolvimento de software',
+      'sistema sob medida',
       'desenvolvimento de software blumenau',
-      'consultoria de arquitetura de software',
-      'desenvolvimento acelerado por ia',
-      'arquitetura saas',
-      'software para escritório de contabilidade',
+      'empresa de software para pequenas empresas',
+      'automação com ia',
+      'atendimento whatsapp com ia',
+      'criação de sites blumenau',
     ],
     changefreq: 'weekly',
     priority: 1.0,
     graph: () => [faqNode('/', HOME_FAQ)],
   },
-  '/dag': page('/dag', ['DAG'], {
+  '/dag': page('/dag', ['Serviços', 'DAG'], {
     title: 'DAG — Desenvolvimento Autônomo Governado | Britech',
     description:
       'Agentes de IA fazem a tarefa inteira: spec, código, 4 revisões independentes, deploy e testes com revert automático. Pessoas decidem nos gates. Conheça o DAG.',
@@ -322,10 +323,11 @@ export const PAGES: Record<string, PageSeo> = {
         '@id': `${SITE.url}/dag/#service`,
         name: 'DAG — Desenvolvimento Autônomo Governado',
         serviceType: 'Implantação de desenvolvimento acelerado por IA',
-        description: SERVICES_CATALOG[0].description,
+        description: SERVICES_CATALOG[3].description,
         provider: { '@id': ORGANIZATION_ID },
         areaServed: AREA_SERVED,
       },
+      faqNode('/dag', FAQ),
       ...(DAG_VIDEO
         ? [
             {
@@ -345,23 +347,22 @@ export const PAGES: Record<string, PageSeo> = {
           ]
         : []),
     ],
-  }),
+  }, ['/servicos', '/dag']),
   '/servicos': page('/servicos', ['Serviços'], {
-    title: 'Consultoria de arquitetura e desenvolvimento com IA | Britech',
+    title: 'Sistemas sob medida, sites e automações com IA | Britech',
     description:
-      'Consultoria para SaaS e B2B: implantação do DAG, arquitetura, integrações, pagamentos e nuvem. Diagnóstico de 1 semana, implantação e piloto medido de 30 dias.',
+      'Sistemas web do jeito que a sua empresa trabalha, sites que trazem cliente e automações com IA que seguem regra. Para pequenas e médias empresas de todo o Brasil.',
     keywords: [
-      'consultoria de arquitetura de software',
-      'consultoria desenvolvimento com ia',
-      'arquitetura saas',
-      'integração de pagamentos',
-      'finops aws',
-      'desenvolvimento acelerado por ia',
+      'sistema sob medida para empresas',
+      'desenvolvimento de sistemas web',
+      'criação de sites para empresas',
+      'automação de atendimento com ia',
+      'chatbot whatsapp com regras',
     ],
     changefreq: 'monthly',
     priority: 0.9,
-    graph: () => [
-      ...SERVICES_CATALOG.map((s) => ({
+    graph: () =>
+      SERVICES_CATALOG.slice(0, 3).map((s) => ({
         '@type': 'Service',
         name: s.name,
         description: s.description,
@@ -369,11 +370,9 @@ export const PAGES: Record<string, PageSeo> = {
         provider: { '@id': ORGANIZATION_ID },
         areaServed: AREA_SERVED,
       })),
-      faqNode('/servicos', FAQ),
-    ],
   }),
   '/produtos': page('/produtos', ['Produtos'], {
-    title: 'Produtos Britech: software próprio com IA',
+    title: 'Produtos Britech: software pronto com IA',
     description:
       'Software que a Britech constrói e leva ao mercado. Primeiro: o Razão, que classifica extratos no plano de contas de cada cliente, em validação.',
     keywords: [
@@ -424,27 +423,26 @@ export const PAGES: Record<string, PageSeo> = {
     },
     ['/produtos', '/produtos/assistente-de-lancamentos'],
   ),
-  '/cases': page('/cases', ['Cases'], {
-    title: 'Cases: DAG e produtos SaaS em produção | Britech',
+  '/cases': page('/cases', ['Portfólio'], {
+    title: 'Portfólio: projetos no ar | Britech',
     description:
-      'Resultados medidos: no CRM Renke, 16h → 194h estimadas entregues por mês e ciclo mediano de 22 → 12 dias com o DAG. Veja os cases da Britech.',
-    keywords: ['cases dag', 'resultados desenvolvimento com ia', 'case saas b2b', 'crm renke'],
+      'Sistemas e sites que a Britech construiu e que estão no ar, como a plataforma Lume, e o case do CRM Renke: de 16h para 194h estimadas entregues por mês com o DAG.',
+    keywords: ['portfólio britech', 'projetos de software', 'case crm renke', 'sistemas web no ar'],
     changefreq: 'monthly',
     priority: 0.8,
     graph: () => [
       {
         '@type': 'ItemList',
         '@id': `${SITE.url}/cases/#list`,
-        name: 'Cases de clientes da Britech',
-        itemListElement: CASES.map((c, i) => ({
+        name: 'Portfólio da Britech',
+        itemListElement: CASES.filter((c) => !c.confirmar?.length || c.link || c.href).map((c, i) => ({
           '@type': 'ListItem',
           position: i + 1,
           item: {
             '@type': 'CreativeWork',
-            name: `${c.title} — ${c.client}`,
+            name: c.title,
             description: c.description,
             about: c.category,
-            keywords: c.technologies.join(', '),
             creator: { '@id': ORGANIZATION_ID },
             ...(c.href ? { url: absoluteUrl(c.href) } : c.link ? { url: c.link } : {}),
           },
@@ -454,7 +452,7 @@ export const PAGES: Record<string, PageSeo> = {
   }),
   '/cases/crm-renke': page(
     '/cases/crm-renke',
-    ['Cases', 'CRM Renke'],
+    ['Portfólio', 'CRM Renke'],
     {
       title: 'Case CRM Renke: 12× mais horas entregues com o DAG | Britech',
       description:
@@ -480,24 +478,24 @@ export const PAGES: Record<string, PageSeo> = {
   '/sobre': page('/sobre', ['Sobre'], {
     title: 'Sobre a Britech e quem conduz: Alexander Brito',
     description:
-      'Empresa de desenvolvimento de software fundada em 2023 em Blumenau (SC): consultoria e produtos próprios. Conduzida por Alexander Brito, 8+ anos em engenharia.',
-    keywords: ['sobre a britech', 'alexander brito', 'empresa de software blumenau', 'consultoria de arquitetura blumenau'],
+      'Empresa de software fundada em 2023 em Blumenau (SC). Sistemas, sites e automações com IA, conduzidos por Alexander Brito, em engenharia de software desde 2018.',
+    keywords: ['sobre a britech', 'alexander brito', 'empresa de software blumenau'],
     changefreq: 'monthly',
     priority: 0.7,
     graph: () => [{ '@type': 'AboutPage', '@id': `${SITE.url}/sobre/#about` }, founderNode()],
   }),
   '/diagnostico': page('/diagnostico', ['Diagnóstico'], {
-    title: 'Diagnóstico gratuito de 30 min | Britech',
+    title: 'Diagnóstico grátis para a sua empresa | Britech',
     description:
-      'Em 30 minutos mapeamos seu fluxo de desenvolvimento e onde o DAG destrava o time. Depois: diagnóstico de 1 semana, implantação e piloto medido de 30 dias.',
-    keywords: ['diagnóstico desenvolvimento com ia', 'implantação dag', 'piloto desenvolvimento com agentes'],
+      'Conte como a sua empresa funciona e saia sabendo o que dá para resolver com sistema, site ou automação com IA. Grátis, sem compromisso, resposta em 1 dia útil.',
+    keywords: ['diagnóstico grátis software', 'consultoria de sistemas para empresas', 'automação para pequenas empresas'],
     changefreq: 'monthly',
     priority: 0.9,
   }),
   '/contato': page('/contato', ['Contato'], {
     title: 'Contato | Fale com a Britech',
-    description: `Fale com a Britech pelo WhatsApp ${CONTACT.phoneDisplay} ou pelo e-mail ${CONTACT.email}: diagnóstico gratuito de 30 minutos ou teste dos nossos produtos.`,
-    keywords: ['contato britech', 'agendar diagnóstico', 'consultoria de arquitetura contato'],
+    description: `Fale com a Britech pelo formulário, pelo WhatsApp ${CONTACT.phoneDisplay} ou pelo e-mail ${CONTACT.email}. Resposta em até 1 dia útil.`,
+    keywords: ['contato britech', 'agendar diagnóstico grátis', 'empresa de software blumenau contato'],
     changefreq: 'yearly',
     priority: 0.7,
     graph: () => [
@@ -511,7 +509,7 @@ export const PAGES: Record<string, PageSeo> = {
   '/privacidade': page('/privacidade', ['Privacidade'], {
     title: 'Política de Privacidade (LGPD) | Britech',
     description:
-      'Como a Britech Soluções trata os dados pessoais recebidos pelo site e pelo formulário de contato, com base na LGPD: finalidade, base legal, retenção e direitos.',
+      'Como a Britech Soluções trata os dados do site e do formulário de contato, com base na LGPD: cookies, origem do contato, finalidade, base legal e direitos.',
     keywords: [],
     changefreq: 'yearly',
     priority: 0.3,
