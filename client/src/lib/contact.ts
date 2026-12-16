@@ -20,6 +20,7 @@ export const LEAD_ABRIR_WHATSAPP = true;
 export const WHATSAPP_MESSAGES = {
   diagnostico: 'Olá! Vim pelo site da Britech e quero agendar o diagnóstico grátis.',
   geral: 'Olá! Vim pelo site da Britech e quero conversar sobre um projeto.',
+  lume: 'Olá! Vim pelo site da Britech e quero conhecer a Lume para criar páginas de captação.',
   times: 'Olá! Vim pelo site da Britech. Tenho um time de tecnologia e quero conversar sobre o DAG.',
   lancamentosTeste:
     'Olá! Tenho um escritório de contabilidade e quero testar o Razão (assistente de lançamentos) com 1 extrato (com os dados sensíveis cobertos).',
@@ -41,6 +42,7 @@ export const ROUTES = {
   produtoLancamentos: '/produtos/assistente-de-lancamentos/',
   cases: '/cases/',
   caseRenke: '/cases/crm-renke/',
+  caseLume: '/cases/lume/',
   sobre: '/sobre/',
   diagnostico: '/diagnostico/',
   contato: '/contato/',

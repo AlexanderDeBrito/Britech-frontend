@@ -16,6 +16,7 @@ import Cases from "./pages/Cases";
 import Contact from "./pages/Contact";
 import Dag from "./pages/Dag";
 import CaseRenke from "./pages/CaseRenke";
+import CaseLume from "./pages/CaseLume";
 import Diagnostico from "./pages/Diagnostico";
 import Privacidade from "./pages/Privacidade";
 import Produtos from "./pages/Produtos";
@@ -40,6 +41,7 @@ function Router() {
           <Route path="/sobre" component={About} />
           <Route path="/cases" component={Cases} />
           <Route path="/cases/crm-renke" component={CaseRenke} />
+          <Route path="/cases/lume" component={CaseLume} />
           <Route path="/diagnostico" component={Diagnostico} />
           <Route path="/contato" component={Contact} />
           <Route path="/privacidade" component={Privacidade} />

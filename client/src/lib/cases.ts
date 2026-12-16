@@ -1,4 +1,4 @@
-import { LUME_URL, ROUTES } from './contact';
+import { ROUTES } from './contact';
 
 export interface CaseItem {
   slug: string;
@@ -8,7 +8,9 @@ export interface CaseItem {
   description: string;
   /** O que foi entregue, em poucas palavras. */
   delivered: string[];
-  status: 'no-ar' | 'em-producao';
+  status: 'no-ar' | 'em-producao' | 'em-desenvolvimento';
+  /** Ilustração feita com os tokens do site, para projeto que ainda não tem tela pública. */
+  illustration?: 'whatsapp';
   image?: { src: string; alt: string; width: number; height: number };
   /** Texto do marcador quando ainda falta a imagem. */
   imagePending?: string;
@@ -21,7 +23,7 @@ export interface CaseItem {
 }
 
 /**
- * Portfólio: só projetos reais e no ar. Nada de cliente, número ou logo
+ * Portfólio: só projetos reais. O que ainda está em construção aparece como em desenvolvimento. Nada de cliente, número ou logo
  * inventado; o que falta aparece marcado como [CONFIRMAR].
  */
 export const CASES: CaseItem[] = [
@@ -30,27 +32,16 @@ export const CASES: CaseItem[] = [
     title: 'Lume',
     category: 'Plataforma web · no ar',
     description:
-      'Plataforma para agências criarem landing pages para os seus clientes, cada agência com a sua conta e acesso próprio.',
-    delivered: ['Sistema web', 'Contas por agência', 'Login e cadastro'],
+      'Plataforma que monta sites e landing pages com IA a partir do material de cada cliente, e confere tudo antes de publicar. No case, a página da Clínica Sorriso Norte e o site do Dr. Thiago Chequetto.',
+    delivered: ['Sistema web', 'Páginas com IA', 'Guarda antes de publicar'],
     status: 'no-ar',
     image: {
-      src: '/images/portfolio/lume-960.webp',
-      alt: 'Tela de entrada da Lume, com o login da agência',
-      width: 960,
-      height: 600,
+      src: '/images/portfolio/lume-biblioteca.webp',
+      alt: 'Biblioteca da Lume com a página da Clínica Sorriso Norte e o relatório da guarda ao lado',
+      width: 1280,
+      height: 609,
     },
-    link: LUME_URL,
-    confirmar: ['Frase de apresentação da Lume'],
-  },
-  {
-    slug: 'dr-chequetto',
-    title: 'Dr. Chequetto',
-    category: 'Site · no ar',
-    description: 'Projeto no ar. A descrição do que foi entregue entra aqui assim que confirmada.',
-    delivered: [],
-    status: 'no-ar',
-    imagePending: 'PRINT DO SITE DO DR. CHEQUETTO',
-    confirmar: ['Área de atuação', 'O que foi entregue', 'Link do site', 'Autorização para mostrar o print'],
+    href: ROUTES.caseLume,
   },
   {
     slug: 'crm-renke',
@@ -67,5 +58,15 @@ export const CASES: CaseItem[] = [
       height: 720,
     },
     href: ROUTES.caseRenke,
+  },
+  {
+    slug: 'whatsapp-inteligente',
+    title: 'WhatsApp inteligente',
+    category: 'Agente de IA · em desenvolvimento',
+    description:
+      'Um agente que responde os leads no WhatsApp sozinho, qualifica antes de passar para o time e chama uma pessoa quando precisa. Está sendo construído dentro do CRM Renke.',
+    delivered: ['Agente de IA', 'WhatsApp', 'Passagem para humano'],
+    status: 'em-desenvolvimento',
+    illustration: 'whatsapp',
   },
 ];

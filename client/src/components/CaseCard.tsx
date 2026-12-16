@@ -22,6 +22,8 @@ export function CaseCard({ item, headingLevel = 3 }: { item: CaseItem; headingLe
               decoding="async"
               className="aspect-[16/10] w-full object-cover object-top"
             />
+          ) : item.illustration === 'whatsapp' ? (
+            <WhatsappIllustration />
           ) : (
             <div className="flex aspect-[16/10] w-full items-center justify-center p-6 text-center">
               <Confirmar>{item.imagePending ?? 'IMAGEM'}</Confirmar>
@@ -74,5 +76,30 @@ export function CaseCard({ item, headingLevel = 3 }: { item: CaseItem; headingLe
         </div>
       </div>
     </article>
+  );
+}
+
+/** Ilustração da conversa, feita com os tokens do site. Não é print de tela real. */
+function WhatsappIllustration() {
+  return (
+    <figure className="relative flex aspect-[16/10] w-full flex-col justify-center gap-2.5 px-5 py-4 text-[0.8rem] leading-snug sm:px-8">
+      <figcaption className="sr-only">
+        Ilustração: o lead pergunta o preço, o agente se apresenta como assistente virtual e responde, e uma pessoa do
+        time assume a conversa.
+      </figcaption>
+      <div aria-hidden="true" className="max-w-[78%] self-start rounded-2xl rounded-bl-sm border border-border bg-background px-3.5 py-2">
+        Oi, quero saber o preço
+      </div>
+      <div aria-hidden="true" className="max-w-[82%] self-end rounded-2xl rounded-br-sm border border-primary/40 bg-primary/10 px-3.5 py-2">
+        <span className="mb-1 block font-mono text-[0.65rem] text-primary">IA · assistente virtual</span>
+        Oi! Sou a assistente virtual da empresa. Para te passar o valor certo, me conta o que você precisa?
+      </div>
+      <div aria-hidden="true" className="self-center rounded-full border border-border px-3 py-1 font-mono text-[0.65rem] text-muted-foreground">
+        Uma pessoa do time assumiu a conversa
+      </div>
+      <span aria-hidden="true" className="absolute right-3 top-3 font-mono text-[0.6rem] text-muted-foreground">
+        ilustração
+      </span>
+    </figure>
   );
 }
