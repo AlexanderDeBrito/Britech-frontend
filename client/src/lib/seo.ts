@@ -475,6 +475,31 @@ export const PAGES: Record<string, PageSeo> = {
     },
     ['/cases', '/cases/crm-renke'],
   ),
+  '/cases/lume': page(
+    '/cases/lume',
+    ['Portfólio', 'Lume'],
+    {
+      title: 'Case Lume: sites e landing pages com IA, sem inventar nada | Britech',
+      description:
+        'Como a Lume monta sites e landing pages com IA a partir do material de cada cliente e confere tudo antes de publicar. Páginas geradas: Clínica Sorriso Norte e o site do Dr. Thiago Chequetto.',
+      keywords: ['lume', 'landing page com ia', 'criar páginas de captação', 'site para médico', 'case lume'],
+      changefreq: 'monthly',
+      priority: 0.8,
+      graph: () => [
+        {
+          '@type': 'Article',
+          '@id': `${SITE.url}/cases/lume/#article`,
+          headline: 'Case Lume: páginas de captação montadas com IA',
+          inLanguage: SITE.lang,
+          author: { '@id': FOUNDER_ID },
+          publisher: { '@id': ORGANIZATION_ID },
+          image: absoluteUrl('/images/portfolio/lume-biblioteca.webp'),
+          datePublished: '2026-12-16',
+        },
+      ],
+    },
+    ['/cases', '/cases/lume'],
+  ),
   '/sobre': page('/sobre', ['Sobre'], {
     title: 'Sobre a Britech e quem conduz: Alexander Brito',
     description:
