@@ -26,9 +26,31 @@ function analyticsPlugin(env: Record<string, string | undefined>): Plugin {
   };
 }
 
+/**
+ * IDs públicos de marketing, lidos das variáveis de ambiente no build (no
+ * Cloudflare Pages: Settings > Variables). Só entram se tiverem o formato
+ * certo; vazios, os pixels ficam desligados e nada quebra. O token da API de
+ * Conversões (META_CAPI_TOKEN) NUNCA entra aqui: ele só existe no servidor.
+ */
+function trackingIds(env: Record<string, string | undefined>) {
+  const pick = (value: string | undefined, pattern: RegExp) => {
+    const v = (value ?? "").trim();
+    return pattern.test(v) ? v : "";
+  };
+  return {
+    metaPixelId: pick(env.META_PIXEL_ID, /^\d{5,20}$/),
+    ga4Id: pick(env.GA4_ID, /^G-[A-Z0-9]{4,16}$/),
+    gadsId: pick(env.GADS_ID, /^AW-\d{5,15}$/),
+    gadsLeadLabel: pick(env.GADS_LEAD_LABEL, /^[A-Za-z0-9_-]{4,40}$/),
+  };
+}
+
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss(), analyticsPlugin(process.env)],
+    define: {
+      __BT_TRACKING__: JSON.stringify(trackingIds(process.env)),
+    },
     resolve: {
       alias: {
         "@": path.resolve(import.meta.dirname, "client", "src"),
