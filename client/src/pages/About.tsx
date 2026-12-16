@@ -39,9 +39,9 @@ export default function About() {
         <div className="grid gap-12 lg:grid-cols-[320px_1fr] lg:gap-20">
           <div className="flex flex-col gap-5">
             <picture className="block aspect-square w-full max-w-[320px] overflow-hidden rounded-2xl border border-border">
-              <source type="image/webp" srcSet="/images/alexander-brito.webp 1x, /images/alexander-brito@2x.webp 2x" />
+              <source type="image/webp" srcSet="/images/alexander-brito-2026.webp 1x, /images/alexander-brito-2026@2x.webp 2x" />
               <img
-                src="/images/alexander-brito.jpg"
+                src="/images/alexander-brito-2026.jpg"
                 alt="Alexander Brito, fundador da Britech"
                 width={256}
                 height={256}
