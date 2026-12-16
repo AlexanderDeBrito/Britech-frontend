@@ -262,9 +262,9 @@ export default function Home() {
       <Section labelledBy="quem-titulo">
         <div className="grid items-center gap-10 md:grid-cols-[auto_1fr] md:gap-14">
           <picture className="block size-36 overflow-hidden rounded-2xl border border-border md:size-44">
-            <source type="image/webp" srcSet="/images/alexander-brito.webp 1x, /images/alexander-brito@2x.webp 2x" />
+            <source type="image/webp" srcSet="/images/alexander-brito-2026.webp 1x, /images/alexander-brito-2026@2x.webp 2x" />
             <img
-              src="/images/alexander-brito.jpg"
+              src="/images/alexander-brito-2026.jpg"
               alt="Alexander Brito, fundador da Britech"
               width={256}
               height={256}
