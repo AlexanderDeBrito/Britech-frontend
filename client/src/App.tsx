@@ -1,11 +1,13 @@
 import NotFound from "@/pages/NotFound";
-import { Route, Switch, useLocation } from "wouter";
-import { useEffect } from "react";
+import { Route, Switch } from "wouter";
+import { LazyMotion } from "motion/react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
-import { WhatsAppButton } from "./components/WhatsAppButton";
+import { ContactDock } from "./components/ContactDock";
+import { CookieBanner } from "./components/CookieBanner";
+import { SiteEffects } from "./components/SiteEffects";
 import { Seo } from "./components/Seo";
 import Home from "./pages/Home";
 import Services from "./pages/Services";
@@ -19,25 +21,16 @@ import Privacidade from "./pages/Privacidade";
 import Produtos from "./pages/Produtos";
 import ProdutoLancamentos from "./pages/ProdutoLancamentos";
 
-/** Navegação client-side não reposiciona o scroll sozinha. */
-function ScrollToTop() {
-  const [location] = useLocation();
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }, [location]);
-  return null;
-}
-
 function Router() {
   return (
     <>
       <Seo />
-      <ScrollToTop />
+      <SiteEffects />
       <a href="#conteudo" className="skip-link">
         Pular para o conteúdo
       </a>
       <Header />
-      <main id="conteudo">
+      <main id="conteudo" className="flex-1">
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/dag" component={Dag} />
@@ -56,7 +49,8 @@ function Router() {
         </Switch>
       </main>
       <Footer />
-      <WhatsAppButton />
+      <ContactDock />
+      <CookieBanner />
     </>
   );
 }
@@ -65,9 +59,12 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="dark">
-        <div className="flex flex-col min-h-screen">
+        <LazyMotion features={() => import("./lib/motion-features").then((r) => r.default)}>
+        {/* Espaço embaixo no celular para a barra fixa de contato não cobrir o rodapé. */}
+        <div className="flex min-h-screen flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
           <Router />
         </div>
+        </LazyMotion>
       </ThemeProvider>
     </ErrorBoundary>
   );

@@ -1,7 +1,6 @@
 /* Cult UI (halo-input), cores trocadas para a paleta do site: grafite e o destaque #38BDF8. */
 import { forwardRef, useId, type ComponentProps, type ReactNode } from "react"
-import { Input as InputPrimitive } from "@base-ui/react/input"
-import { motion, useReducedMotion } from "motion/react"
+import { m, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -64,14 +63,14 @@ function AnimatedControlShell({
             />
           </div>
         ) : null}
-        <motion.div
+        <m.div
           animate={{
             opacity: translucent ? 0.45 : 0.3,
           }}
           className="absolute inset-x-0 bottom-0 h-1/2"
           transition={{ duration: 0.25, ease: "easeOut" }}
         >
-          <motion.div
+          <m.div
             animate={{ left: ["-5%", "75%", "-5%"] }}
             className="-bottom-4 absolute h-14 w-44 blur-xl"
             style={{
@@ -84,7 +83,7 @@ function AnimatedControlShell({
               repeat: reduceMotion ? 0 : Number.POSITIVE_INFINITY,
             }}
           />
-          <motion.div
+          <m.div
             animate={{ left: ["65%", "10%", "65%"] }}
             className="-bottom-3 absolute h-11 w-36 blur-lg"
             style={{
@@ -96,7 +95,7 @@ function AnimatedControlShell({
               repeat: reduceMotion ? 0 : Number.POSITIVE_INFINITY,
             }}
           />
-        </motion.div>
+        </m.div>
       </div>
 
       {/*
@@ -141,7 +140,7 @@ const inputInnerClassName = cn(
 )
 
 export type HaloInputProps = Omit<
-  ComponentProps<typeof InputPrimitive>,
+  ComponentProps<"input">,
   "size"
 > & {
   /** Frosted fill + gradient rim (matches segmented / switch). */
@@ -197,7 +196,7 @@ export const HaloInput = forwardRef<HTMLInputElement, HaloInputProps>(
               {leadingSlot}
             </span>
           ) : null}
-          <InputPrimitive
+          <input
             aria-invalid={invalidFlag}
             className={cn(inputInnerClassName, className)}
             id={id}
