@@ -1,39 +1,35 @@
-import { HeroSection } from '@/components/HeroSection';
+import { PageHero } from '@/components/PageHero';
 import { CaseCard } from '@/components/CaseCard';
-import { CtaSection } from '@/components/Section';
+import { ContactBlock, Reveal, Section } from '@/components/Section';
 import { CASES } from '@/lib/cases';
-import { ROUTES } from '@/lib/contact';
 
 export default function Cases() {
   return (
-    <div className="flex flex-col">
-      <HeroSection
-        title="Cases com números, não com adjetivos"
-        highlightWord="números"
-        subtitle="Cases da Britech"
-        description="Resultados medidos nos dados dos próprios clientes. O destaque é o CRM Renke, onde o DAG está em produção desde julho de 2026."
-        ctaText="Ler o case CRM Renke"
-        ctaHref={ROUTES.caseRenke}
-        secondary={{ text: 'Agendar diagnóstico', href: ROUTES.diagnostico }}
+    <>
+      <PageHero
+        eyebrow="Portfólio"
+        title="Projetos no ar"
+        description="Sistemas e sites que construímos e que estão funcionando hoje. Sem logo de enfeite: só o que existe e pode ser visto."
+        actions="none"
       />
 
-      <section aria-labelledby="portfolio-titulo" className="py-20 md:py-28">
-        <div className="container">
-          <h2 id="portfolio-titulo" className="sr-only">
-            Cases da Britech
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl">
-            {CASES.map((c) => (
-              <CaseCard key={c.title} {...c} />
-            ))}
-          </div>
+      <Section labelledBy="lista-titulo" className="pt-0 md:pt-0" bordered={false}>
+        <h2 id="lista-titulo" className="sr-only">
+          Projetos
+        </h2>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {CASES.map((c, i) => (
+            <Reveal key={c.slug} delay={i * 80}>
+              <CaseCard item={c} />
+            </Reveal>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      <CtaSection
-        title={<>O próximo case pode ser o <span className="text-gradient-brand">seu</span></>}
-        text="Começamos pelo diagnóstico gratuito de 30 minutos e, se fizer sentido, por um piloto medido de 30 dias."
+      <ContactBlock
+        formName="portfolio-rodape"
+        title="O próximo projeto pode ser o da sua empresa"
       />
-    </div>
+    </>
   );
 }

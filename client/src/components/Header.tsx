@@ -1,13 +1,27 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { Logo } from './Logo';
+import { DiagnosticoCta } from './DiagnosticoCta';
+import { buttonClass } from './Button';
 import { ROUTES } from '@/lib/contact';
+import { cn } from '@/lib/utils';
+
+const NAV = [
+  { label: 'Serviços', href: ROUTES.servicos, also: [ROUTES.dag, ROUTES.produtos] },
+  { label: 'Portfólio', href: ROUTES.cases, also: [] as string[] },
+  { label: 'Sobre', href: ROUTES.sobre, also: [] as string[] },
+  { label: 'Contato', href: ROUTES.contato, also: [] as string[] },
+];
+
+const norm = (p: string) => p.replace(/\/+$/, '') || '/';
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [location] = useLocation();
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -16,21 +30,9 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    setIsOpen(false);
-  }, [location]);
+  useEffect(() => setIsOpen(false), [location]);
 
-  // "Consultoria" aponta para /servicos/ e também fica ativa em /dag/ e /diagnostico/.
-  const navItems = [
-    { label: 'Consultoria', href: ROUTES.servicos, also: [ROUTES.dag, ROUTES.diagnostico] },
-    { label: 'Produtos', href: ROUTES.produtos, also: [] as string[] },
-    { label: 'Cases', href: ROUTES.cases, also: [] as string[] },
-    { label: 'Sobre', href: ROUTES.sobre, also: [] as string[] },
-  ];
-
-  // Compara sem a barra final; /cases/crm-renke também marca "Cases".
-  const norm = (p: string) => p.replace(/\/+$/, '') || '/';
-  const isActive = (href: string, also: string[] = []) => {
+  const isActive = (href: string, also: string[]) => {
     const here = norm(location);
     return [href, ...also].some((h) => {
       const target = norm(h);
@@ -40,89 +42,82 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#0B1220]/85 backdrop-blur-xl border-b border-white/10'
-          : 'bg-transparent border-b border-transparent'
-      }`}
+      className={cn(
+        'sticky top-0 z-50 border-b transition-colors duration-300',
+        scrolled || isOpen
+          ? 'border-border bg-background/90 backdrop-blur-md'
+          : 'border-transparent bg-background/0',
+      )}
     >
-      <nav
-        aria-label="Navegação principal"
-        className="container flex items-center justify-between h-20"
-      >
-        <Link
-          href={ROUTES.home}
-          aria-label="Britech — página inicial"
-          className="no-underline hover:opacity-90 transition-opacity"
-        >
-          <Logo size={38} />
+      <nav aria-label="Navegação principal" className="container flex h-16 items-center justify-between gap-4">
+        <Link href={ROUTES.home} aria-label="Britech, página inicial" className="no-underline">
+          <Logo />
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => {
+        <ul className="hidden items-center gap-1 md:flex">
+          {NAV.map((item) => {
             const active = isActive(item.href, item.also);
             return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? 'page' : undefined}
-                className={`text-sm font-medium no-underline transition-colors ${
-                  active ? 'text-[color:var(--brand-cyan)]' : 'text-white/80 hover:text-white'
-                }`}
-              >
-                {item.label}
-              </Link>
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'rounded-full px-3.5 py-2 text-sm no-underline transition-colors',
+                    active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  {item.label}
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
 
-        <div className="hidden md:flex">
-          <Link
-            href={ROUTES.contato}
-            className="btn-brand inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm no-underline"
+        <div className="flex items-center gap-2">
+          <DiagnosticoCta className={buttonClass('primary', 'sm', 'sm:h-10 sm:px-5')}>
+            <span className="sm:hidden">Diagnóstico grátis</span>
+            <span className="hidden sm:inline">Agendar diagnóstico grátis</span>
+          </DiagnosticoCta>
+          <button
+            type="button"
+            onClick={() => setIsOpen((v) => !v)}
+            className="-mr-2 rounded-full p-2 text-foreground transition-colors hover:bg-accent md:hidden"
+            aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={isOpen}
+            aria-controls="menu-mobile"
           >
-            Fale conosco
-            <ArrowRight size={16} />
-          </Link>
+            {isOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          </button>
         </div>
-
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 hover:bg-white/5 rounded-lg transition-colors text-white"
-          aria-label={isOpen ? 'Fechar menu' : 'Abrir menu'}
-          aria-expanded={isOpen}
-          aria-controls="menu-mobile"
-        >
-          {isOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
-        </button>
       </nav>
 
-      {isOpen && (
-        <div
-          id="menu-mobile"
-          className="md:hidden border-t border-white/10 bg-[#0B1220]/95 backdrop-blur-xl"
-        >
-          <div className="container py-6 flex flex-col gap-4">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive(item.href, item.also) ? 'page' : undefined}
-                className="text-white/90 hover:text-[color:var(--brand-cyan)] transition-colors font-medium no-underline block py-2"
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Link
-              href={ROUTES.contato}
-              className="btn-brand mt-2 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold no-underline"
-            >
-              Fale conosco
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      )}
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <m.div
+            id="menu-mobile"
+            initial={reduceMotion ? false : { height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.2, 0.7, 0.2, 1] }}
+            className="overflow-hidden border-t border-border md:hidden"
+          >
+            <ul className="container flex flex-col py-3">
+              {NAV.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive(item.href, item.also) ? 'page' : undefined}
+                    className="block border-b border-border py-3.5 font-display text-lg text-foreground no-underline last:border-0"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </m.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

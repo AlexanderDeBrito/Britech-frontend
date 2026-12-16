@@ -1,403 +1,302 @@
-import {
-  ArrowRight,
-  Layers,
-  Plug,
-  Bot,
-  Package,
-  Search,
-  ClipboardList,
-  FlaskConical,
-  TrendingUp,
-  Landmark,
-  CreditCard,
-  HeartPulse,
-  LineChart,
-  Check,
-  FileUp,
-  Sparkles,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bot, Check, Code2, Globe, UserRound } from 'lucide-react';
 import { Link } from 'wouter';
-import { HeroSection } from '@/components/HeroSection';
+import { BeamCard } from '@/components/BeamCard';
+import { LeadForm } from '@/components/LeadForm';
+import { HeroBackdrop } from '@/components/HeroBackdrop';
+import { CaseCard } from '@/components/CaseCard';
 import { FaqSection } from '@/components/FaqSection';
-import { DagFlow } from '@/components/DagFlow';
-import { DagVideoPlayer } from '@/components/DagVideo';
-import { CtaSection, Eyebrow, SectionHeader } from '@/components/Section';
-import { WhatsAppIcon } from '@/components/WhatsAppButton';
-import { ROUTES, WHATSAPP_MESSAGES, whatsappUrl } from '@/lib/contact';
-import { LANCAMENTOS, RAZAO_SHOTS } from '@/lib/products';
-import { ProductShot } from '@/components/ProductShot';
+import { ContactBlock, Eyebrow, Reveal, Section, SectionHeader, StepNumber } from '@/components/Section';
+import { CASES } from '@/lib/cases';
+import { ROUTES } from '@/lib/contact';
+import { LEAD_FORM_ID } from '@/lib/lead-anchor';
+import { STEPS } from '@/lib/content';
 
-const linkArrow =
-  'inline-flex items-center gap-2 text-[color:var(--brand-cyan)] font-semibold hover:gap-3 transition-all no-underline';
+const OFFER = [
+  {
+    icon: Code2,
+    title: 'Sistemas sob medida',
+    text: 'Pedidos, estoque, agenda, atendimento, financeiro: um sistema feito do jeito que a sua empresa trabalha, no lugar das planilhas e dos controles espalhados.',
+  },
+  {
+    icon: Globe,
+    title: 'Sites que trazem cliente',
+    text: 'Site rápido, fácil de achar no Google e pensado para virar conversa no WhatsApp, com a medição de onde veio cada contato.',
+  },
+  {
+    icon: Bot,
+    title: 'Automações com IA',
+    text: 'Atendimento, triagem e tarefas repetitivas feitos por uma IA que segue as regras da sua empresa e chama uma pessoa quando precisa.',
+  },
+];
+
+const AI_RULES = [
+  {
+    title: 'Segue regra',
+    text: 'Responde só com o que a sua empresa definiu: preços, prazos, regiões, políticas.',
+  },
+  {
+    title: 'Não inventa',
+    text: 'Quando a resposta não está nas regras, ela diz que vai confirmar, em vez de chutar.',
+  },
+  {
+    title: 'Chama o time quando precisa',
+    text: 'Desconto, exceção ou reclamação vão para uma pessoa, com o resumo da conversa pronto.',
+  },
+];
+
+function ChatExample() {
+  const bubble = 'max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed';
+  return (
+    <figure className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <figcaption className="mb-5 flex items-center justify-between gap-3 border-b border-border pb-4">
+        <span className="flex items-center gap-2 text-sm font-medium">
+          <span className="flex size-8 items-center justify-center rounded-full bg-primary-soft text-primary">
+            <Bot size={16} aria-hidden="true" />
+          </span>
+          Atendimento da loja
+        </span>
+        <span className="font-mono text-xs text-muted-foreground">Exemplo ilustrativo</span>
+      </figcaption>
+      <div className="flex flex-col gap-3">
+        <p className={`${bubble} self-end rounded-br-md bg-muted`}>Vocês entregam em Gaspar amanhã?</p>
+        <p className={`${bubble} rounded-bl-md border border-border`}>
+          Entregamos em Gaspar às terças e quintas. Amanhã é quarta, então a próxima entrega é na quinta. Quer
+          que eu reserve?
+        </p>
+        <p className={`${bubble} self-end rounded-br-md bg-muted`}>Consegue 20% de desconto?</p>
+        <p className={`${bubble} rounded-bl-md border border-border`}>
+          Desconto eu não posso aprovar. Vou passar para a Ana, do comercial, com o resumo do seu pedido.
+        </p>
+        <p className="mt-1 flex items-center gap-2 self-center rounded-full border border-primary/30 bg-primary-soft px-3 py-1 font-mono text-xs text-primary">
+          <UserRound size={13} aria-hidden="true" />
+          Conversa passada para o time
+        </p>
+      </div>
+    </figure>
+  );
+}
 
 export default function Home() {
-  const paths = [
-    {
-      icon: Layers,
-      eyebrow: 'Consultoria',
-      title: 'Para empresas que constroem SaaS e B2B',
-      description:
-        'Arquitetura e desenvolvimento acelerado por IA, com o DAG como método: os agentes executam, o seu time decide nos gates.',
-      cta: { text: 'Agendar diagnóstico gratuito', href: ROUTES.diagnostico },
-      more: { text: 'Ver a consultoria', href: ROUTES.servicos },
-    },
-    {
-      icon: Package,
-      eyebrow: 'Produtos',
-      title: 'Software nosso, pronto para usar',
-      description:
-        'Produtos que a Britech desenvolve e leva ao mercado. O primeiro é o Razão, assistente de lançamentos de extrato para escritórios contábeis.',
-      cta: { text: 'Conhecer os produtos', href: ROUTES.produtos },
-      more: { text: 'Ver o Razão', href: ROUTES.produtoLancamentos },
-    },
-  ];
-
-  const proof = [
-    ['8+ anos', 'de engenharia de software'],
-    ['Banco Central', 'sistemas regulados já construídos'],
-    ['Pagamentos e saúde', 'plataformas de pagamento e SaaS de saúde'],
-    ['CRM Renke', 'DAG em produção: 16h → 194h entregues por mês'],
-  ];
-
-  const consulting = [
-    {
-      icon: Bot,
-      title: 'Implantação do DAG',
-      description:
-        'Desenvolvimento acelerado por IA com governança: agentes fazem a tarefa inteira e as pessoas decidem nos gates.',
-    },
-    {
-      icon: Layers,
-      title: 'Arquitetura de SaaS e B2B',
-      description:
-        'Modelo de dados, isolamento entre clientes, autenticação e permissões pensados para crescer sem reescrever.',
-    },
-    {
-      icon: Plug,
-      title: 'Integrações, pagamentos e nuvem',
-      description:
-        'WhatsApp (API oficial), meios de pagamento, sistemas regulados e uma conta de nuvem que acompanha a receita.',
-    },
-  ];
-
-  const steps = [
-    { icon: Search, title: 'Diagnóstico gratuito', meta: '30 min' },
-    { icon: ClipboardList, title: 'Diagnóstico', meta: '1 semana' },
-    { icon: FlaskConical, title: 'Implantação', meta: '2–3 semanas' },
-    { icon: TrendingUp, title: 'Piloto medido', meta: '30 dias' },
-  ];
-
-  const credentials = [
-    {
-      icon: Landmark,
-      title: 'Sistemas regulados pelo Banco Central',
-      description: 'Ambientes em que uma decisão de arquitetura errada custa caro, e auditoria não é opcional.',
-    },
-    {
-      icon: CreditCard,
-      title: 'Pagamentos',
-      description: 'Idempotência, conciliação e reprocessamento em integrações que não podem falhar.',
-    },
-    {
-      icon: HeartPulse,
-      title: 'SaaS de saúde',
-      description: 'Evolução de produto com qualidade, em um domínio com dados sensíveis e regras próprias.',
-    },
-    {
-      icon: LineChart,
-      title: 'Case CRM Renke',
-      description: 'DAG em produção num CRM SaaS B2B, com resultado medido no tracker do próprio cliente.',
-      href: ROUTES.caseRenke,
-    },
-  ];
-
   return (
-    <div className="flex flex-col">
-      <HeroSection
-        wide
-        title="Construímos software — para a sua empresa e para o mercado."
-        highlightWord="para a sua empresa e para o mercado."
-        subtitle="Desenvolvimento de software · Blumenau (SC)"
-        description="A Britech desenvolve software em duas frentes: consultoria para quem constrói SaaS e produtos B2B, e produtos próprios, que criamos e colocamos no mercado."
-      >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {paths.map(({ icon: Icon, eyebrow, title, description, cta, more }) => (
-            <div key={eyebrow} className="p-7 md:p-8 rounded-3xl glass-card flex flex-col">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-[#0A84FF]/25 to-[#00D4FF]/10 border border-[color:var(--brand-blue)]/30">
-                  <Icon size={20} aria-hidden="true" className="text-[color:var(--brand-cyan)]" />
-                </span>
-                <span className="text-xs font-bold text-[color:var(--brand-cyan)] uppercase tracking-[0.2em]">
-                  {eyebrow}
-                </span>
-              </div>
-              <h2 className="text-2xl md:text-[1.7rem] font-semibold text-white mb-3 leading-snug">{title}</h2>
-              <p className="text-white/75 leading-relaxed mb-7">{description}</p>
-              <div className="mt-auto flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4">
-                <Link
-                  href={cta.href}
-                  className="btn-brand inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold no-underline"
-                >
-                  {cta.text}
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-                <Link href={more.href} className={`${linkArrow} text-sm justify-center sm:justify-start`}>
-                  {more.text}
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-      </HeroSection>
-
-      {/* Faixa de prova */}
-      <section aria-label="Experiência da Britech" className="relative py-14 border-y border-white/5 bg-[#070D18]/40">
-        <div className="container">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {proof.map(([num, desc]) => (
-              <div key={num} className="text-center sm:text-left">
-                <div className="text-2xl md:text-3xl font-bold text-gradient-brand mb-2">{num}</div>
-                <p className="text-sm text-white/75">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Consultoria */}
-      <section id="consultoria" aria-labelledby="consultoria-titulo" className="py-24 md:py-32">
-        <div className="container">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <SectionHeader
-              id="consultoria-titulo"
-              eyebrow="Consultoria"
-              title={
-                <>
-                  Mais entrega com IA, <span className="text-gradient-brand">sem perder a arquitetura</span>
-                </>
-              }
-              lead="Para empresas que constroem SaaS e produtos B2B e têm time de desenvolvimento próprio. Quem faz o diagnóstico é quem desenha e acompanha a implantação."
-            />
-            <Link href={ROUTES.servicos} className={`${linkArrow} mb-14 flex-shrink-0`}>
-              Ver a consultoria
-              <ArrowRight size={18} aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {consulting.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="p-8 rounded-2xl glass-card">
-                <div className="mb-5 inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[color:var(--brand-blue)]/15">
-                  <Icon size={22} aria-hidden="true" className="text-[color:var(--brand-cyan)]" />
-                </div>
-                <h3 className="mb-3 text-xl font-semibold text-white">{title}</h3>
-                <p className="text-white/75 leading-relaxed">{description}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Como começamos */}
-          <div className="mt-16">
-            <h3 className="text-lg font-semibold text-white mb-2">Como começamos</h3>
-            <p className="text-white/75 mb-6">Cada etapa termina com uma decisão sua sobre seguir ou não.</p>
-            <ol className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {steps.map(({ icon: Icon, title, meta }, i) => (
-                <li key={title} className="p-5 rounded-2xl glass-card flex flex-col gap-3">
-                  <div className="flex items-center justify-between">
-                    <Icon size={20} aria-hidden="true" className="text-[color:var(--brand-cyan)]" />
-                    <span className="text-xs font-bold text-white/70">{String(i + 1).padStart(2, '0')}</span>
-                  </div>
-                  <p className="font-semibold text-white leading-snug">{title}</p>
-                  <p className="text-sm text-[color:var(--brand-cyan)] font-semibold">{meta}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          {/* DAG, o método da consultoria */}
-          <div className="mt-16 p-5 md:p-8 rounded-3xl border border-white/10 bg-[#070D18]/60">
-            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-8">
-              <div className="max-w-2xl">
-                <Eyebrow>O método: DAG</Eyebrow>
-                <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">
-                  Não são os agentes, <span className="text-gradient-brand">são os gates.</span>
-                </h3>
-                <p className="text-white/75 leading-relaxed">
-                  No DAG (Desenvolvimento Autônomo Governado), a tarefa atravessa o fluxo inteiro sem
-                  ninguém conduzir cada passo, e as pessoas entram onde a decisão é delas. No CRM Renke,
-                  a frente principal passou de 16h para 194h estimadas entregues por mês.
-                </p>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-4 lg:flex-col lg:items-end flex-shrink-0">
-                <Link href={ROUTES.dag} className={linkArrow}>
-                  Conhecer o DAG
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-                <Link href={ROUTES.caseRenke} className={linkArrow}>
-                  Ler o case CRM Renke
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-            <DagFlow compact />
-            <DagVideoPlayer className="mt-10 max-w-3xl mx-auto" />
-          </div>
-        </div>
-      </section>
-
-      {/* Produtos */}
-      <section
-        id="produtos"
-        aria-labelledby="produtos-titulo"
-        className="py-24 md:py-32 bg-[#070D18]/60 border-y border-white/5"
-      >
-        <div className="container">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <SectionHeader
-              id="produtos-titulo"
-              eyebrow="Produtos"
-              title={
-                <>
-                  Software que a Britech <span className="text-gradient-brand">constrói e leva ao mercado</span>
-                </>
-              }
-              lead="A mesma engenharia da consultoria, aplicada a tarefas repetitivas de pequenas e médias empresas. Validamos com clientes reais antes de lançar."
-            />
-            <Link href={ROUTES.produtos} className={`${linkArrow} mb-14 flex-shrink-0`}>
-              Conhecer os produtos
-              <ArrowRight size={18} aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-6">
-            <article className="p-8 md:p-10 rounded-3xl glass-card brand-glow flex flex-col">
-              <ProductShot shot={RAZAO_SHOTS.revisao} sizes="(min-width: 1024px) 640px, 100vw" className="mb-8" />
-              <span className="self-start inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-[color:var(--brand-cyan)]/40 bg-[#00D4FF]/10 text-xs font-semibold text-[color:var(--brand-cyan)]">
-                <span className="w-2 h-2 rounded-full bg-[color:var(--brand-cyan)]" aria-hidden="true" />
-                {LANCAMENTOS.status}
-              </span>
-              <p className="text-sm text-white/70 mb-1">{LANCAMENTOS.audience}</p>
-              <h3 className="text-3xl font-bold text-white mb-1">{LANCAMENTOS.name}</h3>
-              <p className="text-sm text-white/75 mb-5">
-                {LANCAMENTOS.descriptor} · <span className="text-white/70">nome provisório</span>
-              </p>
-              <p className="text-2xl font-semibold text-gradient-brand mb-4">{LANCAMENTOS.tagline}</p>
-              <p className="text-white/80 leading-relaxed mb-6">{LANCAMENTOS.summary}</p>
-              <ul className="space-y-2.5 mb-8">
-                {[
-                  'Extrato em PDF, foto ou OFX',
-                  'Classificação no plano de contas de cada cliente',
-                  'Você revisa só o que ficou com confiança média ou baixa',
-                ].map((t) => (
-                  <li key={t} className="flex gap-3 text-white/80">
-                    <Check size={18} aria-hidden="true" className="text-[color:var(--brand-cyan)] flex-shrink-0 mt-1" />
+    <>
+      {/* Hero com o formulário ao lado */}
+      <section aria-labelledby="hero-titulo" className="relative isolate overflow-hidden">
+        <HeroBackdrop />
+        <div className="container grid gap-12 pb-20 pt-12 md:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16 lg:pb-28">
+          <div>
+            <Eyebrow className="animate-enter">Software sob medida · Blumenau/SC</Eyebrow>
+            <h1 id="hero-titulo" className="animate-rise max-w-[15ch]">
+              Sistemas, sites e automações com IA para a sua empresa
+            </h1>
+            <p className="animate-enter mt-6 max-w-xl text-lead text-muted-foreground [animation-delay:120ms]">
+              Criamos o software que a sua empresa precisa para vender e atender melhor, sem planilha e sem
+              retrabalho. Com IA que segue regra, não inventa e chama o time quando precisa.
+            </p>
+            <ul className="animate-enter mt-8 flex flex-col gap-3 text-sm [animation-delay:200ms] sm:flex-row sm:flex-wrap sm:gap-x-6">
+              {['Diagnóstico grátis e sem compromisso', 'Você fala direto com quem desenvolve', 'Atendemos todo o Brasil'].map(
+                (t) => (
+                  <li key={t} className="flex items-center gap-2 text-muted-foreground">
+                    <Check size={16} aria-hidden="true" className="text-primary" />
                     {t}
                   </li>
-                ))}
-              </ul>
-              <div className="mt-auto flex flex-col sm:flex-row sm:flex-wrap gap-4">
-                <Link
-                  href={ROUTES.produtoLancamentos}
-                  className="btn-brand inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold no-underline"
-                >
-                  Conhecer o produto
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-                <a
-                  href={whatsappUrl(WHATSAPP_MESSAGES.lancamentosTeste)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold border border-white/15 bg-white/5 text-white hover:bg-white/10 hover:border-white/30 transition-all no-underline"
-                >
-                  <WhatsAppIcon size={18} />
-                  Quero testar com 1 extrato
-                </a>
-              </div>
-            </article>
+                ),
+              )}
+            </ul>
+          </div>
 
-            <div className="p-8 md:p-10 rounded-3xl glass-card">
-              <h3 className="text-xl font-semibold text-white mb-6">Como fazemos produto</h3>
-              <ul className="space-y-6">
-                {[
-                  {
-                    icon: Search,
-                    title: 'Validação antes do lançamento',
-                    text: 'Piloto com os primeiros clientes, medindo o resultado com dados reais.',
-                  },
-                  {
-                    icon: FileUp,
-                    title: 'Contratação simples',
-                    text: 'A proposta é assinar pelo site e começar a usar, sem projeto de implantação.',
-                  },
-                  {
-                    icon: Sparkles,
-                    title: 'IA com revisão humana',
-                    text: 'A IA faz o trabalho repetitivo e mostra o quanto confia em cada resultado. A decisão final é sua.',
-                  },
-                ].map(({ icon: Icon, title, text }) => (
-                  <li key={title} className="flex gap-4">
-                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[color:var(--brand-blue)]/15 flex-shrink-0">
-                      <Icon size={18} aria-hidden="true" className="text-[color:var(--brand-cyan)]" />
-                    </span>
-                    <div>
-                      <p className="font-semibold text-white mb-1">{title}</p>
-                      <p className="text-sm text-white/75 leading-relaxed">{text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div id={LEAD_FORM_ID} className="animate-enter [animation-delay:150ms]">
+            <BeamCard>
+              <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+              <h2 className="mb-1.5 text-h3">Agende seu diagnóstico grátis</h2>
+              <p className="mb-6 text-sm text-muted-foreground">
+                Conte o principal desafio. A resposta chega no seu WhatsApp em até 1 dia útil.
+              </p>
+                <LeadForm formName="home-topo" />
+              </div>
+            </BeamCard>
           </div>
         </div>
       </section>
 
-      {/* Experiência */}
-      <section aria-labelledby="experiencia-titulo" className="py-24 md:py-32">
-        <div className="container">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      {/* O que fazemos */}
+      <Section labelledBy="oferta-titulo">
+        <SectionHeader
+          id="oferta-titulo"
+          eyebrow="O que fazemos"
+          title="Tecnologia para a rotina da sua empresa funcionar melhor"
+          lead="Começamos pelo problema, não pela ferramenta. Às vezes é um sistema, às vezes um site, às vezes uma automação. Muitas vezes, os três juntos."
+        />
+        <ol className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
+          {OFFER.map(({ icon: Icon, title, text }, i) => (
+            <Reveal as="li" key={title} delay={i * 80} className="flex flex-col bg-background p-7 md:p-8">
+              <div className="mb-10 flex items-center justify-between">
+                <StepNumber n={i + 1} />
+                <Icon size={22} aria-hidden="true" className="text-muted-foreground" />
+              </div>
+              <h3 className="mb-3">{title}</h3>
+              <p className="text-muted-foreground">{text}</p>
+            </Reveal>
+          ))}
+        </ol>
+        <Link href={ROUTES.servicos} className="mt-8 inline-flex items-center gap-2 font-medium text-primary no-underline">
+          Ver os serviços em detalhe
+          <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+      </Section>
+
+      {/* IA com regra */}
+      <Section labelledBy="ia-titulo">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+          <div>
             <SectionHeader
-              id="experiencia-titulo"
-              eyebrow="Por que a Britech"
-              title="Engenharia de quem já construiu sistema crítico"
-              lead="Mais de 8 anos construindo software em ambientes onde erro custa caro. É essa experiência que vai para a consultoria e para os nossos produtos."
+              id="ia-titulo"
+              eyebrow="IA com regra"
+              title="IA que segue regra, não inventa e chama o time quando precisa"
+              lead="A IA atende rápido a qualquer hora, mas só dentro do que a sua empresa decidiu. O resto continua com as pessoas."
+              className="mb-10"
             />
-            <Link href={ROUTES.sobre} className={`${linkArrow} mb-14 flex-shrink-0`}>
-              Quem conduz
+            <ul className="flex flex-col gap-6">
+              {AI_RULES.map((r, i) => (
+                <li key={r.title} className="flex gap-4">
+                  <StepNumber n={i + 1} className="pt-1" />
+                  <div>
+                    <h3 className="mb-1 text-lg">{r.title}</h3>
+                    <p className="text-muted-foreground">{r.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Reveal>
+            <ChatExample />
+          </Reveal>
+        </div>
+      </Section>
+
+      {/* Como funciona */}
+      <Section labelledBy="como-titulo">
+        <SectionHeader
+          id="como-titulo"
+          eyebrow="Como funciona"
+          title="Do primeiro papo ao sistema funcionando"
+          lead="Você sabe o que vai receber, quanto vai custar e quando, antes de assinar qualquer coisa."
+        />
+        <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map((s, i) => (
+            <Reveal as="li" key={s.title} delay={i * 80} className="border-t border-border-strong pt-6">
+              <StepNumber n={i + 1} />
+              <h3 className="mb-2 mt-4 text-lg">{s.title}</h3>
+              <p className="text-muted-foreground">{s.text}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </Section>
+
+      {/* Portfólio */}
+      <Section labelledBy="portfolio-titulo">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeader
+            id="portfolio-titulo"
+            eyebrow="Portfólio"
+            title="Projetos no ar"
+            lead="Sistemas e sites que construímos e que estão funcionando hoje."
+          />
+          <Link href={ROUTES.cases} className="mb-12 inline-flex shrink-0 items-center gap-2 font-medium text-primary no-underline md:mb-14">
+            Ver o portfólio
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {CASES.map((c, i) => (
+            <Reveal key={c.slug} delay={i * 80}>
+              <CaseCard item={c} />
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* Também atendemos */}
+      <Section labelledBy="tambem-titulo">
+        <SectionHeader
+          id="tambem-titulo"
+          eyebrow="Também atendemos"
+          title="Times de tecnologia e escritórios de contabilidade"
+          lead="Além das empresas que precisam de software, temos duas frentes para públicos específicos."
+        />
+        <div className="grid gap-6 md:grid-cols-2">
+          {[
+            {
+              tag: 'Para times de tecnologia',
+              title: 'DAG: desenvolvimento com agentes de IA e governança',
+              text: 'Agentes de IA executam a tarefa inteira e o seu time decide nos pontos de controle. No CRM Renke, as horas estimadas entregues por mês foram de 16h para 194h.',
+              href: ROUTES.dag,
+              cta: 'Conhecer o DAG',
+            },
+            {
+              tag: 'Para escritórios de contabilidade',
+              title: 'Razão: lançamentos de extrato no plano de contas',
+              text: 'Suba o extrato e receba os lançamentos no plano de contas de cada cliente, com a confiança de cada um. Em validação com os primeiros escritórios.',
+              href: ROUTES.produtoLancamentos,
+              cta: 'Conhecer o Razão',
+            },
+          ].map((f, i) => (
+            <Reveal key={f.title} delay={i * 80}>
+              <Link
+                href={f.href}
+                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-7 text-foreground no-underline transition-colors hover:border-border-strong md:p-8"
+              >
+                <p className="mb-4 font-mono text-xs text-muted-foreground">{f.tag}</p>
+                <h3 className="mb-3">{f.title}</h3>
+                <p className="mb-8 text-muted-foreground">{f.text}</p>
+                <span className="mt-auto inline-flex items-center gap-2 text-sm font-medium text-primary">
+                  {f.cta}
+                  <ArrowUpRight size={16} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* Quem conduz */}
+      <Section labelledBy="quem-titulo">
+        <div className="grid items-center gap-10 md:grid-cols-[auto_1fr] md:gap-14">
+          <picture className="block size-36 overflow-hidden rounded-2xl border border-border md:size-44">
+            <source type="image/webp" srcSet="/images/alexander-brito.webp 1x, /images/alexander-brito@2x.webp 2x" />
+            <img
+              src="/images/alexander-brito.jpg"
+              alt="Alexander Brito, fundador da Britech"
+              width={256}
+              height={256}
+              loading="lazy"
+              decoding="async"
+              className="size-full object-cover object-[center_25%]"
+            />
+          </picture>
+          <div className="max-w-2xl">
+            <Eyebrow>Quem conduz</Eyebrow>
+            <h2 id="quem-titulo" className="mb-5">
+              Você fala direto com quem desenvolve
+            </h2>
+            <p className="mb-6 text-lead text-muted-foreground">
+              Alexander Brito trabalha com engenharia de software desde 2018 e fundou a Britech em 2023, em
+              Blumenau. Quem faz o diagnóstico é quem desenha e acompanha o projeto, sem intermediários.
+            </p>
+            <Link href={ROUTES.sobre} className="inline-flex items-center gap-2 font-medium text-primary no-underline">
+              Conhecer a Britech
               <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {credentials.map(({ icon: Icon, title, description, href }) => (
-              <div key={title} className="p-7 rounded-2xl glass-card flex flex-col">
-                <div className="mb-5 inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[color:var(--brand-blue)]/15">
-                  <Icon size={22} aria-hidden="true" className="text-[color:var(--brand-cyan)]" />
-                </div>
-                <h3 className="mb-3 text-lg font-semibold text-white">{title}</h3>
-                <p className="text-white/75 leading-relaxed text-sm">{description}</p>
-                {href && (
-                  <Link href={href} className={`${linkArrow} mt-4 text-sm`}>
-                    Ler o case
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                )}
-              </div>
-            ))}
-          </div>
         </div>
-      </section>
+      </Section>
 
       <FaqSection />
 
-      <CtaSection
-        title={
-          <>
-            Por onde você quer <span className="text-gradient-brand">começar?</span>
-          </>
-        }
-        text="Se a sua empresa constrói software, comece pelo diagnóstico gratuito de 30 minutos. Se você tem um escritório de contabilidade, conheça o Razão, nosso assistente de lançamentos de extrato."
-        secondary={{ text: 'Conhecer os produtos', href: ROUTES.produtos }}
-        whatsappMessage={WHATSAPP_MESSAGES.geral}
+      <ContactBlock
+        variant="compact"
+        title="Pronto para tirar a sua empresa da planilha?"
+        text="O diagnóstico é grátis. Em até 1 dia útil a gente te chama no WhatsApp para marcar."
       />
-    </div>
+    </>
   );
 }

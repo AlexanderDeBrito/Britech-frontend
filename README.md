@@ -21,7 +21,7 @@ corretos e o JSON-LD da página — sem depender de o crawler executar JavaScrip
 dist/public/
 ├── index.html                    → /
 ├── dag/index.html                → /dag/
-├── servicos/index.html           → /servicos/   (Consultoria)
+├── servicos/index.html           → /servicos/
 ├── produtos/index.html           → /produtos/
 ├── produtos/assistente-de-lancamentos/index.html → /produtos/assistente-de-lancamentos/
 ├── cases/index.html              → /cases/
@@ -40,11 +40,14 @@ dist/public/
 | --- | --- |
 | Título, descrição, palavras-chave ou JSON-LD de uma página | `client/src/lib/seo.ts` (`PAGES`) |
 | Endereço, telefone, redes sociais, coordenadas | `client/src/lib/contact.ts` e `SITE` em `seo.ts` |
-| Perguntas do FAQ (home e consultoria; viram `FAQPage`) | `client/src/lib/faq.ts` |
+| Perguntas do FAQ (home e DAG; viram `FAQPage`) | `client/src/lib/faq.ts` |
+| Etapas "Como funciona" | `client/src/lib/content.ts` (`STEPS`) |
+| Número do WhatsApp, e-mail, se o formulário também abre o WhatsApp | `client/src/lib/contact.ts` (`LEAD_ABRIR_WHATSAPP`) |
+| Cores, fontes e tamanhos de título | `client/src/index.css` (tokens em `:root` e `@theme`) |
 | Produtos (lista, textos, FAQ, capturas e vídeos do Razão) | `client/src/lib/products.ts` (`RAZAO_SHOTS`, `RAZAO_VIDEO` = vídeo principal da página do produto, `RAZAO_TEASER` = teaser do card em /produtos/); imagens em `client/public/images/produtos/`, vídeos e posters em `client/public/videos/`. O `razao-como-funciona.mp4` publicado é uma versão editada do original, sem o aviso de preço da tela Início do protótipo |
 | Vídeo explicativo do DAG (seção só aparece quando preenchido) | `DAG_VIDEO` em `client/src/lib/dag.ts` |
 | Fluxo, gates e números do DAG / case CRM Renke | `client/src/lib/dag.ts` |
-| Cards de cases | `client/src/lib/cases.ts` |
+| Cards do portfólio (Lume, Dr. Chequetto, CRM Renke) | `client/src/lib/cases.ts`; imagens em `client/public/images/portfolio/` |
 | Tags de `<head>` geradas para todas as páginas | `client/src/lib/seo-head.ts` |
 | `robots.txt`, `_headers`, `_redirects`, manifest | `client/public/` |
 
@@ -92,3 +95,24 @@ uma vez, fora do repositório:
 | --- | --- |
 | `VITE_ANALYTICS_ENDPOINT` | Endpoint do Umami. Sem ela o script não é injetado. |
 | `VITE_ANALYTICS_WEBSITE_ID` | ID do site no Umami. |
+
+Rastreamento (Meta, GA4, Google Ads) e destino dos leads (Resend, webhook,
+API de Conversões): veja **[RASTREAMENTO.md](RASTREAMENTO.md)**, com a lista de
+variáveis e o roteiro de teste.
+
+## Visual
+
+Direção "Dark Editorial Tech": fundo grafite, um único destaque azul
+(`--primary`), títulos em Plus Jakarta Sans, texto em Inter e etiquetas em
+JetBrains Mono. As fontes são servidas pelo próprio site (`client/public/fonts/`).
+Cores e fontes só como tokens: não use valores de cor soltos nos componentes.
+
+- Animações: Motion (`motion/react`) carregado sob demanda via `LazyMotion`; use
+  os componentes `m.*`. Revelar ao rolar é CSS (`.reveal` + `SiteEffects`).
+- Componentes do Cult UI ficam em `client/src/components/ui/` (registro em
+  `components.json`).
+- O único fundo animado (ShaderGradient) fica no topo da home
+  (`HeroBackdrop`/`HeroShader`). Só carrega no computador, com WebGL, depois do
+  primeiro movimento da pessoa; nos demais casos aparece a imagem
+  `client/public/images/hero-gradiente.webp`. O `three` está fixado em 0.169:
+  versões mais novas quebram o ShaderGradient.

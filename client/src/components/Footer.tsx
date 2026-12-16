@@ -1,141 +1,131 @@
 import { Link } from 'wouter';
-import { Mail, Linkedin, Phone, MapPin } from 'lucide-react';
+import { Linkedin, Mail, MapPin } from 'lucide-react';
 import { Logo } from './Logo';
-import { WhatsAppIcon } from './WhatsAppButton';
-import { CONTACT, ROUTES, WHATSAPP_MESSAGES, whatsappUrl } from '@/lib/contact';
+import { WhatsAppIcon, WhatsAppLink } from './WhatsAppLink';
+import { CONTACT, ROUTES, WHATSAPP_MESSAGES } from '@/lib/contact';
+import { TRACKING_ENABLED } from '@/lib/tracking-config';
+import { openConsentBanner } from '@/lib/consent';
 
-const linkClass =
-  'text-sm text-white/75 hover:text-[color:var(--brand-cyan)] transition-colors no-underline';
+const linkClass = 'text-sm text-muted-foreground no-underline transition-colors hover:text-foreground';
+const headClass = 'mb-4 font-mono text-xs text-muted-foreground/80';
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-white/10 bg-[#070D18] mt-24">
-      <div className="absolute inset-x-0 top-0 brand-lines" />
-
+    <footer className="border-t border-border">
       <div className="container py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
-          {/* Marca */}
-          <div className="sm:col-span-2 lg:col-span-1 flex flex-col gap-4">
-            <Link href={ROUTES.home} className="no-underline hover:opacity-90 transition-opacity w-fit">
-              <Logo size={38} />
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+          <div className="col-span-2 lg:col-span-1">
+            <Link href={ROUTES.home} aria-label="Britech, página inicial" className="inline-block no-underline">
+              <Logo />
             </Link>
-            <p className="text-sm text-white/75 leading-relaxed">
-              Empresa de desenvolvimento de software. Construímos para quem desenvolve SaaS e
-              produtos B2B, e construímos os nossos próprios produtos.
+            <p className="mt-5 max-w-xs text-sm text-muted-foreground">
+              Sistemas, sites e automações com IA para pequenas e médias empresas. De Blumenau (SC) para
+              todo o Brasil.
             </p>
           </div>
 
-          {/* Consultoria */}
-          <div className="flex flex-col gap-4">
-            <h2 className="font-semibold text-white text-sm uppercase tracking-wider">Consultoria</h2>
-            <ul className="flex flex-col gap-2.5">
-              {[
-                ['Visão geral', ROUTES.servicos],
-                ['DAG — Desenvolvimento Autônomo Governado', ROUTES.dag],
-                ['Diagnóstico gratuito', ROUTES.diagnostico],
-                ['Case CRM Renke', ROUTES.caseRenke],
-              ].map(([label, href]) => (
-                <li key={label}>
-                  <Link href={href} className={linkClass}>
-                    {label}
-                  </Link>
-                </li>
-              ))}
+          <nav aria-labelledby="rodape-servicos">
+            <h2 id="rodape-servicos" className={headClass}>
+              Serviços
+            </h2>
+            <ul className="flex flex-col gap-3">
+              <li>
+                <Link href={ROUTES.servicos} className={linkClass}>
+                  Para a sua empresa
+                </Link>
+              </li>
+              <li>
+                <Link href={ROUTES.dag} className={linkClass}>
+                  Para times de tecnologia
+                </Link>
+              </li>
+              <li>
+                <Link href={ROUTES.produtoLancamentos} className={linkClass}>
+                  Para escritórios contábeis
+                </Link>
+              </li>
+              <li>
+                <Link href={ROUTES.diagnostico} className={linkClass}>
+                  Diagnóstico grátis
+                </Link>
+              </li>
             </ul>
-          </div>
+          </nav>
 
-          {/* Produtos */}
-          <div className="flex flex-col gap-4">
-            <h2 className="font-semibold text-white text-sm uppercase tracking-wider">Produtos</h2>
-            <ul className="flex flex-col gap-2.5">
-              {[
-                ['Todos os produtos', ROUTES.produtos],
-                ['Razão · lançamentos de extrato', ROUTES.produtoLancamentos],
-              ].map(([label, href]) => (
-                <li key={label}>
-                  <Link href={href} className={linkClass}>
-                    {label}
-                  </Link>
+          <nav aria-labelledby="rodape-empresa">
+            <h2 id="rodape-empresa" className={headClass}>
+              Empresa
+            </h2>
+            <ul className="flex flex-col gap-3">
+              <li>
+                <Link href={ROUTES.cases} className={linkClass}>
+                  Portfólio
+                </Link>
+              </li>
+              <li>
+                <Link href={ROUTES.sobre} className={linkClass}>
+                  Sobre
+                </Link>
+              </li>
+              <li>
+                <Link href={ROUTES.contato} className={linkClass}>
+                  Contato
+                </Link>
+              </li>
+              <li>
+                <Link href={ROUTES.privacidade} className={linkClass}>
+                  Política de Privacidade
+                </Link>
+              </li>
+              {TRACKING_ENABLED && (
+                <li>
+                  <button type="button" onClick={openConsentBanner} className={linkClass}>
+                    Preferências de cookies
+                  </button>
                 </li>
-              ))}
+              )}
             </ul>
-          </div>
+          </nav>
 
-          {/* Empresa */}
-          <div className="flex flex-col gap-4">
-            <h2 className="font-semibold text-white text-sm uppercase tracking-wider">Empresa</h2>
-            <ul className="flex flex-col gap-2.5">
-              {[
-                ['Sobre', ROUTES.sobre],
-                ['Cases', ROUTES.cases],
-                ['Contato', ROUTES.contato],
-                ['Política de Privacidade', ROUTES.privacidade],
-              ].map(([label, href]) => (
-                <li key={label}>
-                  <Link href={href} className={linkClass}>
-                    {label}
-                  </Link>
-                </li>
-              ))}
+          <div className="col-span-2 sm:col-span-1">
+            <h2 className={headClass}>Contato</h2>
+            <ul className="flex flex-col gap-3">
+              <li>
+                <WhatsAppLink message={WHATSAPP_MESSAGES.geral} className={`inline-flex items-center gap-2 ${linkClass}`}>
+                  <WhatsAppIcon size={15} className="text-whatsapp" />
+                  {CONTACT.phoneDisplay}
+                </WhatsAppLink>
+              </li>
+              <li>
+                <a href={`mailto:${CONTACT.email}`} className={`inline-flex items-center gap-2 break-all ${linkClass}`}>
+                  <Mail size={15} aria-hidden="true" className="shrink-0" />
+                  {CONTACT.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CONTACT.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-2 ${linkClass}`}
+                >
+                  <Linkedin size={15} aria-hidden="true" />
+                  LinkedIn
+                </a>
+              </li>
+              <li className="inline-flex items-start gap-2 text-sm text-muted-foreground">
+                <MapPin size={15} aria-hidden="true" className="mt-0.5 shrink-0" />
+                <address className="not-italic">Blumenau, SC · atendimento em todo o Brasil</address>
+              </li>
             </ul>
-          </div>
-
-          {/* Contato */}
-          <div className="flex flex-col gap-4">
-            <h2 className="font-semibold text-white text-sm uppercase tracking-wider">Contato</h2>
-            <div className="flex flex-col gap-3">
-              <a href={`mailto:${CONTACT.email}`} className={`flex items-center gap-2 break-all ${linkClass}`}>
-                <Mail size={15} aria-hidden="true" className="flex-shrink-0" />
-                {CONTACT.email}
-              </a>
-              <a
-                href={whatsappUrl(WHATSAPP_MESSAGES.geral)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-white/75 hover:text-[#25D366] transition-colors no-underline"
-              >
-                <span className="text-[#25D366]"><WhatsAppIcon size={15} /></span>
-                {CONTACT.phoneDisplay} (WhatsApp)
-              </a>
-              <a href={`tel:${CONTACT.phoneE164}`} className={`flex items-center gap-2 ${linkClass}`}>
-                <Phone size={15} aria-hidden="true" />
-                {CONTACT.phoneDisplay}
-              </a>
-              <address className="flex items-start gap-2 text-sm text-white/75 not-italic">
-                <MapPin size={15} aria-hidden="true" className="mt-0.5 flex-shrink-0" />
-                <span>
-                  Britech Soluções
-                  <br />
-                  Blumenau — Santa Catarina, Brasil
-                </span>
-              </address>
-              <a
-                href={CONTACT.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`flex items-center gap-2 ${linkClass}`}
-              >
-                <Linkedin size={15} aria-hidden="true" />
-                LinkedIn
-              </a>
-            </div>
           </div>
         </div>
 
-        <div className="border-t border-white/10 mb-6" />
-
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-          <p className="text-sm text-white/70">
-            © {currentYear} Britech Soluções. Todos os direitos reservados.{' '}
-            <Link href={ROUTES.privacidade} className="text-white/80 hover:text-[color:var(--brand-cyan)]">
-              Política de Privacidade
-            </Link>
-          </p>
-          <p className="text-sm text-white/70">
-            Blumenau, SC · atendimento remoto em todo o Brasil
-          </p>
+        <div className="mt-14 flex flex-col gap-2 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} Britech Soluções</p>
+          <p className="font-mono text-xs">IA que segue regra, não inventa e chama o time quando precisa.</p>
         </div>
       </div>
     </footer>

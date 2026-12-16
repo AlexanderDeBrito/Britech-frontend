@@ -17,9 +17,9 @@ export function VideoPlayer({ video, className = '' }: { video: SiteVideo; class
   const { src, poster, width, height, title, caption } = video;
   return (
     <figure className={className}>
-      <div className="rounded-3xl p-1.5 md:p-2 glass-card brand-glow">
+      <div className="rounded-2xl border border-border bg-card p-1.5 md:p-2">
         <video
-          className="block w-full h-auto rounded-[1.25rem] bg-[#070D18]"
+          className="block h-auto w-full rounded-xl bg-background"
           style={{ aspectRatio: `${width} / ${height}` }}
           controls
           playsInline
@@ -33,8 +33,8 @@ export function VideoPlayer({ video, className = '' }: { video: SiteVideo; class
           Seu navegador não reproduz vídeo. <a href={src}>Baixe o vídeo</a>.
         </video>
       </div>
-      <figcaption className="mt-4 text-sm text-white/70 text-center">
-        <span className="text-white/85 font-medium">{title}</span> · {caption}
+      <figcaption className="mt-4 text-center text-sm text-muted-foreground">
+        <span className="font-medium text-foreground">{title}</span> · {caption}
       </figcaption>
     </figure>
   );
@@ -50,13 +50,13 @@ export function DagVideoPlayer({ className = '' }: { className?: string }) {
 export function DagVideo() {
   if (!DAG_VIDEO) return null;
   return (
-    <section aria-labelledby="video-titulo" className="py-20 md:py-24">
+    <section aria-labelledby="video-titulo" className="border-t border-border py-20 md:py-28">
       <div className="container">
-        <div className="max-w-4xl mx-auto">
-          <h2 id="video-titulo" className="mb-4 text-white text-center">
-            Veja o DAG <span className="text-gradient-brand">funcionando</span>
+        <div className="mx-auto max-w-4xl">
+          <h2 id="video-titulo" className="mb-4 text-center">
+            Veja o DAG funcionando
           </h2>
-          <p className="mb-10 text-lg text-white/75 text-center max-w-2xl mx-auto">
+          <p className="mx-auto mb-10 max-w-2xl text-center text-lead text-muted-foreground">
             Uma tarefa atravessando o fluxo inteiro, dos agentes aos gates em que as pessoas decidem.
           </p>
           <DagVideoPlayer />

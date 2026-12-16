@@ -1,29 +1,26 @@
-import { Link } from 'wouter';
-import { ArrowRight, Home } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { ButtonLink } from '@/components/Button';
+import { DiagnosticoCta } from '@/components/DiagnosticoCta';
+import { buttonClass } from '@/components/Button';
+import { ROUTES } from '@/lib/contact';
 
 export default function NotFound() {
   return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center px-4 py-24 relative overflow-hidden">
-      <div className="absolute inset-0 -z-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] rounded-full bg-[#0A84FF]/20 blur-[120px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-[#00D4FF]/15 blur-[120px]" />
+    <section aria-labelledby="pagina-titulo" className="container flex min-h-[60vh] flex-col justify-center py-24">
+      <p className="mb-4 font-mono text-sm text-primary">Erro 404</p>
+      <h1 id="pagina-titulo" className="mb-5 max-w-[18ch]">
+        Esta página não existe ou mudou de lugar
+      </h1>
+      <p className="mb-10 max-w-xl text-lead text-muted-foreground">
+        Confira o endereço ou siga por um dos caminhos abaixo.
+      </p>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <ButtonLink href={ROUTES.home} size="lg">
+          Ir para o início
+          <ArrowRight size={18} aria-hidden="true" />
+        </ButtonLink>
+        <DiagnosticoCta className={buttonClass('secondary', 'lg')} />
       </div>
-
-      <div className="text-center max-w-md relative z-10">
-        <h1 className="mb-4 text-7xl md:text-8xl font-extrabold text-gradient-brand">404</h1>
-        <h2 className="mb-4 text-2xl font-semibold text-white">Página não encontrada</h2>
-        <p className="mb-10 text-white/65">
-          A página que você procura não existe ou foi movida. Vamos te levar para um lugar conhecido.
-        </p>
-        <Link
-          href="/"
-          className="btn-brand inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold no-underline"
-        >
-          <Home size={18} />
-          Voltar para o início
-          <ArrowRight size={18} />
-        </Link>
-      </div>
-    </div>
+    </section>
   );
 }

@@ -21,11 +21,11 @@ export function ProductShot({
   const base = `/images/produtos/${shot.file}`;
   return (
     <figure className={className}>
-      <div className="rounded-2xl md:rounded-3xl p-1.5 md:p-2 glass-card brand-glow">
-        <div className="flex items-center gap-1.5 px-3 py-2" aria-hidden="true">
-          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+      <div className="overflow-hidden rounded-2xl border border-border-strong bg-card">
+        <div className="flex h-8 items-center gap-1.5 border-b border-border px-3" aria-hidden="true">
+          <span className="size-2.5 rounded-full bg-foreground/15" />
+          <span className="size-2.5 rounded-full bg-foreground/15" />
+          <span className="size-2.5 rounded-full bg-foreground/15" />
         </div>
         <img
           src={`${base}-960.webp`}
@@ -36,10 +36,10 @@ export function ProductShot({
           height={shot.height}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
-          className="block w-full h-auto rounded-xl md:rounded-2xl bg-white"
+          className="block h-auto w-full bg-white"
         />
       </div>
-      {caption && <figcaption className="mt-3 text-xs text-white/70 text-center">{caption}</figcaption>}
+      {caption && <figcaption className="mt-3 text-center font-mono text-xs text-muted-foreground">{caption}</figcaption>}
     </figure>
   );
 }
