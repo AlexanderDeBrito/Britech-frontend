@@ -270,7 +270,7 @@ export default function Home() {
               height={256}
               loading="lazy"
               decoding="async"
-              className="size-full object-cover object-[center_25%]"
+              className="size-full object-cover"
             />
           </picture>
           <div className="max-w-2xl">
