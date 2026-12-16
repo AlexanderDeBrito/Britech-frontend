@@ -125,12 +125,6 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Legado: nomes antigos apontando para a paleta nova até as telas serem
-     refeitas. Saem no fim da Fase 2. */
-  --color-navy: var(--background);
-  --color-navy-light: var(--card);
-  --color-brand-blue: var(--primary);
-  --color-brand-cyan: var(--primary);
 }
 
 /*
@@ -302,23 +296,6 @@
     text-decoration-color: currentColor;
   }
 
-  /* --- Legado (sai no fim da Fase 2, quando todas as telas forem refeitas) --- */
-  .text-gradient-brand {
-    color: var(--primary);
-  }
-  .btn-brand {
-    background: var(--primary);
-    color: var(--primary-foreground);
-    transition: background-color 0.2s;
-  }
-  .glass-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-  }
-  .brand-lines {
-    background: var(--border);
-    height: 1px;
-  }
 }
 
 /* -------------------------------------------------------------------------
