@@ -1,141 +1,93 @@
+import { Check } from 'lucide-react';
 import { Link } from 'wouter';
-import { ArrowRight, CalendarCheck, CheckCircle2, Clock, Search, Wrench, LineChart } from 'lucide-react';
-import { HeroSection } from '@/components/HeroSection';
-import { SectionHeader } from '@/components/Section';
-import { WhatsAppIcon } from '@/components/WhatsAppButton';
-import { CONTACT, ROUTES, whatsappUrl } from '@/lib/contact';
+import { PageHero } from '@/components/PageHero';
+import { LeadForm } from '@/components/LeadForm';
+import { ContactBlock, Reveal, Section, SectionHeader, StepNumber } from '@/components/Section';
+import { ROUTES } from '@/lib/contact';
+import { STEPS } from '@/lib/content';
+import { LEAD_FORM_ID } from '@/lib/lead-anchor';
+
+const IN_THE_CALL = [
+  'Como a sua empresa funciona hoje: vendas, atendimento, controles e ferramentas.',
+  'Onde está o gargalo: o que toma mais tempo, onde se perde pedido ou dinheiro.',
+  'O que resolver primeiro, com sistema, site ou automação, e o que pode esperar.',
+  'Os próximos passos, mesmo que a resposta seja "ainda não".',
+];
 
 export default function Diagnostico() {
-  const call = [
-    'Mapa rápido do seu fluxo atual: da tarefa priorizada ao deploy',
-    'Onde o volume trava hoje — revisão, testes, homologação ou arquitetura',
-    'Onde o DAG se aplica primeiro e o que precisaria estar pronto',
-    'Próximos passos concretos, mesmo que a resposta seja “ainda não”',
-  ];
-
-  const phases = [
-    {
-      icon: Search,
-      duration: '1 semana',
-      title: 'Diagnóstico',
-      description:
-        'Levantamento do repositório, do tracker, do pipeline e da arquitetura. Linha de base de métricas (horas estimadas entregues, ciclo mediano) e escolha do fluxo piloto.',
-      output: 'Relatório com gates propostos, riscos e plano de implantação.',
-    },
-    {
-      icon: Wrench,
-      duration: '2–3 semanas',
-      title: 'Implantação',
-      description:
-        'DAG instalado no seu ambiente: fila, especificação, revisões independentes, deploy e testes com revert. Régua de severidade adaptada ao seu domínio e time treinado nos gates humanos.',
-      output: 'DAG rodando no fluxo piloto, com playbook de operação.',
-    },
-    {
-      icon: LineChart,
-      duration: '30 dias',
-      title: 'Piloto medido',
-      description:
-        'O time opera com o DAG no dia a dia enquanto acompanhamos os números e ajustamos os gates. Comparação antes e depois com os dados do seu tracker.',
-      output: 'Relatório de resultados e recomendação para escalar (ou não).',
-    },
-  ];
-
   return (
-    <div className="flex flex-col">
-      <HeroSection
-        title="Diagnóstico gratuito de 30 minutos"
-        highlightWord="gratuito"
-        subtitle="Comece por aqui"
-        description="Uma conversa objetiva com quem desenha a arquitetura. Você sai sabendo onde o DAG destrava o seu time, o que precisa estar pronto e qual seria o primeiro piloto."
-        ctaText="Agendar pelo WhatsApp"
-        ctaHref={whatsappUrl()}
-        secondary={{ text: 'Conhecer o DAG', href: ROUTES.dag }}
-        trust={['30 minutos, por vídeo', 'Gratuito e sem compromisso', 'Com Alexander Brito']}
+    <>
+      <PageHero
+        eyebrow="Diagnóstico grátis"
+        title="Comece pelo diagnóstico grátis"
+        description={
+          <>
+            <p>
+              Uma conversa por vídeo com quem vai desenvolver. Você explica como a empresa funciona e onde está o
+              aperto, e sai sabendo o que dá para resolver e por onde começar.
+            </p>
+            <p>Grátis e sem compromisso. Preencha o formulário e a gente te chama no WhatsApp em até 1 dia útil.</p>
+          </>
+        }
+        actions="none"
+        aside={
+          <div id={LEAD_FORM_ID} className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+            <h2 className="mb-1.5 text-h3">Agende seu diagnóstico grátis</h2>
+            <p className="mb-6 text-sm text-muted-foreground">Leva menos de 1 minuto.</p>
+            <LeadForm formName="diagnostico-topo" usePresets />
+          </div>
+        }
       />
 
-      <section aria-labelledby="call-titulo" className="py-20 md:py-28">
-        <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-            <div>
-              <SectionHeader id="call-titulo" eyebrow="Nos 30 minutos" title="O que acontece na conversa" />
-              <ul className="-mt-4 space-y-4">
-                {call.map((t) => (
-                  <li key={t} className="flex gap-3 text-lg text-white/80">
-                    <CheckCircle2 size={22} aria-hidden="true" className="text-[color:var(--brand-cyan)] flex-shrink-0 mt-1" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="p-8 md:p-10 rounded-3xl glass-card brand-glow">
-              <div className="mb-5 inline-flex items-center justify-center w-14 h-14 rounded-xl bg-[color:var(--brand-blue)]/15">
-                <CalendarCheck size={26} aria-hidden="true" className="text-[color:var(--brand-cyan)]" />
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-white mb-4">Agende o seu diagnóstico</h2>
-              <p className="text-white/80 mb-8">
-                Mande uma mensagem com o nome da empresa e o melhor horário. Respondemos em até 1 dia
-                útil para marcar a conversa.
-              </p>
-              <div className="flex flex-col gap-4">
-                <a
-                  href={whatsappUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-brand inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold no-underline"
-                >
-                  <WhatsAppIcon size={20} />
-                  Agendar pelo WhatsApp
-                </a>
-                <Link
-                  href={ROUTES.contato}
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold border border-white/15 bg-white/5 text-white hover:bg-white/10 hover:border-white/30 transition-all no-underline"
-                >
-                  Preencher o formulário
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-              </div>
-              <p className="mt-6 text-sm text-white/75">
-                Prefere e-mail?{' '}
-                <a href={`mailto:${CONTACT.email}`} className="text-[color:var(--brand-cyan)]">
-                  {CONTACT.email}
-                </a>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="fases-titulo" className="py-24 md:py-32 bg-[#070D18]/60 border-y border-white/5">
-        <div className="container">
+      <Section labelledBy="conversa-titulo">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <SectionHeader
-            id="fases-titulo"
-            eyebrow="Depois da conversa"
-            title="Três etapas, cada uma com uma decisão sua no final"
-            lead="O escopo e o investimento de cada etapa são definidos depois do diagnóstico gratuito, de acordo com o tamanho do time e do fluxo."
+            id="conversa-titulo"
+            eyebrow="Na conversa"
+            title="O que a gente vê juntos"
+            className="mb-0"
           />
-          <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {phases.map(({ icon: Icon, duration, title, description, output }) => (
-              <li key={title} className="p-8 rounded-2xl glass-card flex flex-col">
-                <div className="flex items-center justify-between mb-5">
-                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[color:var(--brand-blue)]/15">
-                    <Icon size={22} aria-hidden="true" className="text-[color:var(--brand-cyan)]" />
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[color:var(--brand-cyan)]">
-                    <Clock size={15} aria-hidden="true" />
-                    {duration}
-                  </span>
-                </div>
-                <h3 className="mb-3 text-2xl font-semibold text-white">{title}</h3>
-                <p className="text-white/75 leading-relaxed flex-1">{description}</p>
-                <p className="mt-6 pt-4 border-t border-white/10 text-sm text-white/85">
-                  <strong className="text-white">Você recebe:</strong> {output}
-                </p>
+          <ul className="border-t border-border">
+            {IN_THE_CALL.map((t) => (
+              <li key={t} className="flex gap-4 border-b border-border py-5 text-lg">
+                <Check size={20} aria-hidden="true" className="mt-1 shrink-0 text-primary" />
+                {t}
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
-      </section>
-    </div>
+      </Section>
+
+      <Section labelledBy="depois-titulo">
+        <SectionHeader
+          id="depois-titulo"
+          eyebrow="Depois do diagnóstico"
+          title="Se fizer sentido seguir"
+          lead="Você recebe uma proposta por escrito e decide com calma. Nada começa sem o seu ok."
+        />
+        <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map((s, i) => (
+            <Reveal as="li" key={s.title} delay={i * 80} className="border-t border-border-strong pt-6">
+              <StepNumber n={i + 1} />
+              <h3 className="mb-2 mt-4 text-lg">{s.title}</h3>
+              <p className="text-muted-foreground">{s.text}</p>
+            </Reveal>
+          ))}
+        </ol>
+        <p className="mt-12 max-w-2xl text-muted-foreground">
+          Tem um time de tecnologia e quer conhecer o DAG? O diagnóstico também é o primeiro passo.{' '}
+          <Link href={ROUTES.dag} className="link">
+            Veja como funciona a implantação do DAG
+          </Link>
+          .
+        </p>
+      </Section>
+
+      <ContactBlock
+        variant="compact"
+        title="Prefere conversar antes?"
+        text="Chame no WhatsApp e tire as suas dúvidas sobre o diagnóstico."
+      />
+    </>
   );
 }
