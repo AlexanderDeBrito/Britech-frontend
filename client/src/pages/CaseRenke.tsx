@@ -1,5 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import { Link } from 'wouter';
+import { BrowserFrame } from '@/components/BrowserFrame';
 import { PageHero } from '@/components/PageHero';
 import { MetricGrid } from '@/components/Metrics';
 import { ContactBlock, Reveal, Section, SectionHeader, StepNumber } from '@/components/Section';
@@ -68,6 +69,82 @@ const CONTEXT = [
   },
 ];
 
+const IMG = '/images/portfolio';
+
+const SCREENS = [
+  {
+    file: 'renke-crm-propriedades',
+    caption: 'Propriedades personalizadas',
+    detail: 'Campos de contato, empresa e oportunidade, organizados em grupos, incluindo a qualificação BANT.',
+    alt: 'Tela de propriedades do Renke CRM: tabela com 15 campos, como Decisor (BANT), Necessidade (BANT), Faturamento mensal e Número de funcionários, cada um com grupo, regra personalizada ou padrão, tipo de entidade e tipo de campo',
+  },
+  {
+    file: 'renke-crm-automacao',
+    caption: 'Construtor de automações',
+    detail: 'Fluxo visual de lembrete de reunião: quando a oportunidade entra numa etapa, o sistema cria a tarefa de confirmar a reunião.',
+    alt: 'Construtor visual de automações do Renke CRM: lista de gatilhos à esquerda e, no quadro, o fluxo Lembrete de reunião com o gatilho Oportunidade entrou em etapa ligado à ação Criar tarefa',
+  },
+];
+
+function CrmScreens() {
+  return (
+    <Section labelledBy="sistema-titulo">
+      <SectionHeader
+        id="sistema-titulo"
+        eyebrow="Telas reais · Renke CRM"
+        title="O sistema entregue"
+        lead="O CRM personalizado da Renke, em produção e usado todos os dias pela operação. É nele que o DAG entrega o trabalho medido mais abaixo. Telas capturadas em dezembro de 2026, sem dados de clientes."
+      />
+      <figure>
+        <a href={`${IMG}/renke-crm-tela-inicial.webp`} target="_blank" rel="noopener" className="block">
+          <img
+            src={`${IMG}/renke-crm-tela-inicial.webp`}
+            srcSet={`${IMG}/renke-crm-tela-inicial-640.webp 640w, ${IMG}/renke-crm-tela-inicial.webp 1020w`}
+            sizes="(min-width: 1024px) 768px, 100vw"
+            alt="Tela inicial do Renke CRM: logotipo RENKE CRM, a chamada Controle. Dados. Eficiência. e o painel do sistema em perspectiva, com indicadores de oportunidades e análise temporal"
+            width={1020}
+            height={748}
+            loading="lazy"
+            decoding="async"
+            className="mx-auto w-full max-w-3xl rounded-2xl border border-border-strong"
+          />
+        </a>
+        <figcaption className="mx-auto mt-4 max-w-3xl text-sm text-muted-foreground">
+          Tela inicial do Renke CRM.
+        </figcaption>
+      </figure>
+      <div className="mt-12 grid gap-8 md:grid-cols-2">
+        {SCREENS.map(({ file, caption, detail, alt }) => (
+          <Reveal key={file}>
+            <figure>
+              <a href={`${IMG}/${file}.webp`} target="_blank" rel="noopener" className="block">
+                <BrowserFrame>
+                  <img
+                    src={`${IMG}/${file}.webp`}
+                    srcSet={`${IMG}/${file}-800.webp 800w, ${IMG}/${file}.webp 1600w`}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    alt={alt}
+                    width={1600}
+                    height={735}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full"
+                  />
+                </BrowserFrame>
+              </a>
+              <figcaption className="mt-4">
+                <span className="block font-medium text-foreground">{caption}</span>
+                <span className="mt-1 block text-sm text-muted-foreground">{detail}</span>
+              </figcaption>
+            </figure>
+          </Reveal>
+        ))}
+      </div>
+      <p className="mt-6 text-xs text-muted-foreground">Abra qualquer tela para ver em tamanho maior.</p>
+    </Section>
+  );
+}
+
 const LESSONS = [
   ['Volume e tamanho', 'O ganho aparece no volume e no tamanho do que é entregue, não só em tarefas pequenas feitas mais rápido.'],
   ['Gates primeiro', 'Cada gate foi adicionado depois de uma falha real. Sem eles, mais volume significaria mais retrabalho.'],
@@ -106,6 +183,8 @@ export default function CaseRenke() {
           ))}
         </div>
       </Section>
+
+      <CrmScreens />
 
       <Section labelledBy="numeros-titulo">
         <SectionHeader
