@@ -73,16 +73,28 @@ const IMG = '/images/portfolio';
 
 const SCREENS = [
   {
-    file: 'renke-crm-propriedades',
-    caption: 'Propriedades personalizadas',
-    detail: 'Campos de contato, empresa e oportunidade, organizados em grupos, incluindo a qualificação BANT.',
-    alt: 'Tela de propriedades do Renke CRM: tabela com 15 campos, como Decisor (BANT), Necessidade (BANT), Faturamento mensal e Número de funcionários, cada um com grupo, regra personalizada ou padrão, tipo de entidade e tipo de campo',
+    file: 'renke-crm-funis',
+    caption: 'Funil de vendas e suas etapas',
+    detail: 'O funil Vendas com 8 etapas, de Novo lead e Triagem até Ganha ou Perdida.',
+    alt: 'Tela de funis e etapas do Renke CRM: funil Vendas ativo com 8 etapas, Novo lead, Triagem, Reunião agendada, Proposta enviada, Negociação, Aguardando assinatura, Ganha e Perdida',
   },
   {
     file: 'renke-crm-automacao',
-    caption: 'Construtor de automações',
+    caption: 'Construtor visual de automações',
     detail: 'Fluxo visual de lembrete de reunião: quando a oportunidade entra numa etapa, o sistema cria a tarefa de confirmar a reunião.',
     alt: 'Construtor visual de automações do Renke CRM: lista de gatilhos à esquerda e, no quadro, o fluxo Lembrete de reunião com o gatilho Oportunidade entrou em etapa ligado à ação Criar tarefa',
+  },
+  {
+    file: 'renke-crm-formulario',
+    caption: 'Construtor de formulários de captação',
+    detail: 'O formulário Solicite um diagnóstico gratuito em edição, com a prévia no tema escuro e as opções de layout e cores ao lado.',
+    alt: 'Construtor de formulários do Renke CRM: blocos e propriedades à esquerda, prévia escura do formulário Solicite um diagnóstico gratuito com campos vazios de nome, sobrenome, empresa, WhatsApp e e-mail, e painel de aparência à direita',
+  },
+  {
+    file: 'renke-crm-propriedades',
+    caption: 'Campos personalizados e qualificação',
+    detail: 'Campos de contato, empresa e oportunidade, organizados em grupos, incluindo a qualificação BANT.',
+    alt: 'Tela de propriedades do Renke CRM: tabela com 15 campos, como Decisor (BANT), Necessidade (BANT), Faturamento mensal e Número de funcionários, cada um com grupo, regra personalizada ou padrão, tipo de entidade e tipo de campo',
   },
 ];
 

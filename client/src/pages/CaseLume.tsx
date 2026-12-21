@@ -10,6 +10,38 @@ import { LUME_FEATURES as FEATURES, LUME_STEPS as STEPS } from '@/lib/lume';
 
 const IMG = '/images/portfolio';
 
+/** Conceitos demonstrativos gerados na Lume. Não são clientes. */
+const CONCEPTS = [
+  {
+    file: 'conceito-fotografia',
+    segment: 'Fotografia',
+    direction: 'Editorial escuro com dourado, título serifado grande e as fotos em sequência logo abaixo.',
+    alt: 'Conceito demonstrativo de site para fotografia, gerado na Lume: fundo escuro, título serifado com destaque dourado e fotos de casamento, gestante e recém-nascido',
+    height: 720,
+  },
+  {
+    file: 'conceito-odontologia',
+    segment: 'Odontologia',
+    direction: 'Clínica premium em petróleo e dourado, com a foto do consultório ocupando o topo da página.',
+    alt: 'Conceito demonstrativo de site para clínica odontológica, gerado na Lume: foto de consultório claro com cadeira odontológica e título serifado em branco e dourado sobre fundo petróleo',
+    height: 619,
+  },
+  {
+    file: 'conceito-restaurante-confeitaria',
+    segment: 'Restaurante e confeitaria',
+    direction: 'Clássico em bordô e dourado, com ornamentos finos e letras de inspiração tradicional.',
+    alt: 'Conceito demonstrativo de site para restaurante e confeitaria, gerado na Lume: fundo bordô, ornamento dourado e título em letras clássicas',
+    height: 560,
+  },
+  {
+    file: 'conceito-estetica',
+    segment: 'Estética',
+    direction: 'Estúdio de beleza em bronze escuro, com ilustração de traço fino ao lado do título.',
+    alt: 'Conceito demonstrativo de site para estúdio de estética, gerado na Lume: fundo bronze escuro, título serifado e ilustração em traço fino de sobrancelha e cílios',
+    height: 568,
+  },
+];
+
 /** Referências públicas de mercado. Não são resultados da Lume. */
 const MARKET = [
   {
@@ -235,6 +267,44 @@ export default function CaseLume() {
             <Reveal key={t} delay={i * 80} className="border-t border-border-strong pt-6">
               <h3 className="mb-3">{t}</h3>
               <p className="text-muted-foreground">{d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      <Section labelledBy="conceitos-titulo">
+        <SectionHeader
+          id="conceitos-titulo"
+          eyebrow="Vitrine · Conceitos gerados na Lume"
+          title="Conceitos com padrão premium"
+          lead="Quatro direções visuais para segmentos diferentes, montadas na Lume para mostrar o acabamento que a plataforma alcança. Cada uma com paleta e tipografia próprias."
+        />
+        <p className="mb-10 rounded-xl border border-border-strong bg-card px-5 py-4 text-sm text-muted-foreground">
+          Conceitos demonstrativos gerados na Lume para mostrar o padrão visual da plataforma. Não são clientes nem sites
+          oficiais das empresas retratadas.
+        </p>
+        <div className="grid items-start gap-8 md:grid-cols-2">
+          {CONCEPTS.map(({ file, segment, direction, alt, height }, i) => (
+            <Reveal key={file} delay={(i % 2) * 80}>
+              <figure>
+                <BrowserFrame>
+                  <img
+                    src={`${IMG}/${file}.webp`}
+                    srcSet={`${IMG}/${file}-800.webp 800w, ${IMG}/${file}.webp 1600w`}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    alt={alt}
+                    width={1600}
+                    height={height}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full"
+                  />
+                </BrowserFrame>
+                <figcaption className="mt-4">
+                  <span className="block font-medium text-foreground">{segment}</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">{direction}</span>
+                </figcaption>
+              </figure>
             </Reveal>
           ))}
         </div>
