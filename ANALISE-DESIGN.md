@@ -49,7 +49,7 @@ O que já está bom e eu não posso piorar:
 - O site fala com dois públicos que não são o seu foco: times de tecnologia que constroem SaaS (consultoria/DAG) e escritórios de contabilidade (Razão). O dono de pequena ou média empresa que precisa de um sistema, um site ou uma automação **não se reconhece em nenhuma tela**.
 - A ideia mais forte que você tem ("IA que segue regra, não inventa e chama o time quando precisa") **não aparece**.
 - A home divide a atenção em duas portas com o mesmo peso (Consultoria × Produtos). Quem chega precisa escolher antes de entender.
-- A maior prova do site é o case da Renke, que vai sair. Sem ele, o site fica sem prova nenhuma até entrar o case do Dr. Thiago Chequetto.
+- A maior prova do site é o case da Renke, que vai sair. Sem ele, o site fica sem prova nenhuma até entrar o case do cliente da área médica (removido do site em 20/12/2026).
 
 ### Texto
 
@@ -233,7 +233,7 @@ Em **todas** as páginas: menu fixo no topo, barra fixa embaixo no celular ("Dia
 2. **O que fazemos.** Três serviços numerados: 01 Sistemas sob medida · 02 Sites · 03 Automações com IA. Uma frase cada, em linguagem de dono de empresa.
 3. **IA com regra.** Os três compromissos: segue as regras que você define, não inventa resposta, chama uma pessoa quando precisa. Com um exemplo ilustrado simples, marcado como exemplo.
 4. **Como funciona.** 01 Diagnóstico grátis → 02 Proposta → 03 Implantação → 04 Acompanhamento mensal. Deixa claro que o diagnóstico não custa nada e não obriga a nada. Sem preço de diagnóstico.
-5. **Portfólio.** Site do Dr. Thiago Chequetto como destaque + espaços marcados [A CONFIRMAR].
+5. **Portfólio.** Site do cliente da área médica (removido do site em 20/12/2026) como destaque + espaços marcados [A CONFIRMAR].
 6. **Produto.** Lume, gerador de landing pages, com link para `lume.britechsolucoes.com`.
 7. **Quem conduz.** Alexander, foto e três linhas.
 8. **Perguntas frequentes.** Reescritas, sem Renke, incluindo "O diagnóstico é grátis mesmo?".
@@ -261,7 +261,7 @@ Meta de tamanho: cerca de metade da altura atual.
 ### Portfólio
 
 1. Topo curto.
-2. Cases reais: **Dr. Thiago Chequetto** (site) em destaque, com print dentro de uma moldura de navegador. Demais posições como [A CONFIRMAR]. Previva só se você mantiver, e sem link.
+2. Cases reais: **cliente da área médica (removido do site em 20/12/2026)** (site) em destaque, com print dentro de uma moldura de navegador. Demais posições como [A CONFIRMAR]. Previva só se você mantiver, e sem link.
 3. Bloco de contato.
 
 ### Sobre
@@ -294,7 +294,7 @@ Todos instalados pela CLI (`npx shadcn@latest add @cult-ui/<nome>`). O código v
 | `halo-notification` | Mensagem de sucesso ("Recebemos! Te chamo no WhatsApp em até 1 dia útil") e avisos de erro do formulário. | Mesmo ajuste de contorno. |
 | `texture-card` | Cartões de serviço, passos do "Como funciona" e cases. | Bordas em camadas usando os tokens de borda (branco a 8%). |
 | `text-animate` | Entrada do título principal de cada página (uma vez, ao carregar). | Só opacidade e deslocamento curto. |
-| `mock-browser-window` (Browser Window) | Moldura dos prints no Portfólio (site do Dr. Thiago) e do Lume. | Tema escuro com os tokens. |
+| `mock-browser-window` (Browser Window) | Moldura dos prints no Portfólio (site do cliente da área médica) e do Lume. | Tema escuro com os tokens. |
 | `neumorph-eyebrow` | Etiquetas pequenas acima dos títulos ("01 · Serviços"), em JetBrains Mono. | Sem maiúsculas forçadas, cor neutra. |
 | `texture-overlay` | Textura estática bem leve (granulado) no topo e no bloco de contato. É CSS puro, sem animação. | Opacidade baixa. |
 
@@ -436,7 +436,7 @@ Depois abro o PR. Não faço merge nem publico.
 
 ### Marcadores que vão ficar no site até você preencher
 
-- **[CONFIRMAR] Case Dr. Thiago Chequetto:** endereço do site, o que a Britech fez (2 ou 3 linhas) e autorização para mostrar um print.
+- **[CONFIRMAR] Case cliente da área médica (removido do site em 20/12/2026):** endereço do site, o que a Britech fez (2 ou 3 linhas) e autorização para mostrar um print.
 - **[A CONFIRMAR] Outros cases reais** para o Portfólio.
 - **[CONFIRMAR] Lume:** uma frase sobre o que faz, para quem é (a tela de entrada fala em "conta da agência") e se já está aberto para novos cadastros.
 - **[CONFIRMAR] Fatos da página Sobre:** "8+ anos", "8 empresas", "fundada em 2023", "sistemas regulados pelo Banco Central", "pagamentos" e "SaaS de saúde". Hoje estão no ar; só mantenho o que você confirmar.

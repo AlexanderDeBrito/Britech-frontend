@@ -10,13 +10,6 @@ import { LUME_FEATURES as FEATURES, LUME_STEPS as STEPS } from '@/lib/lume';
 
 const IMG = '/images/portfolio';
 
-const SHOTS = [
-  { src: 'chequetto-topo', alt: 'Topo do site do Dr. Thiago Chequetto, montado na Lume' },
-  { src: 'chequetto-procedimentos', alt: 'Seção de procedimentos do site, em tema claro, com rinoplastia em destaque' },
-  { src: 'chequetto-rosto', alt: 'Seção "O rosto como um conjunto", com fotos do Dr. Chequetto no consultório' },
-  { src: 'chequetto-jornada', alt: 'Jornada do paciente em cinco etapas, da primeira conversa ao pós-operatório' },
-];
-
 /** Referências públicas de mercado. Não são resultados da Lume. */
 const MARKET = [
   {
@@ -151,7 +144,7 @@ export default function CaseLume() {
       <PageHero
         eyebrow="Case · Lume"
         title="Lume: páginas de captação montadas com IA, sem inventar nada"
-        description="Uma plataforma para agências criarem sites e landing pages dos seus clientes a partir do material que já têm. Abaixo, duas páginas geradas nela: a Clínica Sorriso Norte e o site do Dr. Thiago Chequetto."
+        description="Uma plataforma para agências criarem sites e landing pages dos seus clientes a partir do material que já têm. Abaixo, a página da Clínica Sorriso Norte e uma vitrine de conceitos demonstrativos gerados nela."
         actions={
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={LUME_URL} target="_blank" rel="noopener noreferrer" className={buttonClass('primary', 'lg')}>
@@ -245,83 +238,6 @@ export default function CaseLume() {
             </Reveal>
           ))}
         </div>
-      </Section>
-
-      <Section labelledBy="chequetto-titulo">
-        <SectionHeader
-          id="chequetto-titulo"
-          eyebrow="Gerado na Lume · Dr. Thiago Chequetto"
-          title="Um site de cirurgia facial, claro, sóbrio e dentro das regras"
-          lead="Cirurgião facial e otorrinolaringologista com consultório em São Paulo e Taubaté. O site foi montado na Lume a partir do material do consultório e ajustado para as regras de publicidade médica do CFM."
-        />
-        <div className="grid gap-x-8 gap-y-8 md:grid-cols-3">
-          {[
-            ['Páginas', 'Início, Rinoplastia, outros procedimentos (otoplastia, mentoplastia e lipoenxertia), Sobre e Conteúdos.'],
-            ['Regras do CFM', 'Textos sem promessa de resultado, legenda nas imagens geradas por IA e aviso de riscos no rodapé (Resolução CFM nº 2.336/2023).'],
-            ['Feito para o celular', 'Agendamento direto pelo WhatsApp, com botão fixo no celular, e layout pensado primeiro para a tela pequena.'],
-          ].map(([t, d], i) => (
-            <Reveal key={t} delay={i * 80} className="border-t border-border-strong pt-6">
-              <h3 className="mb-3">{t}</h3>
-              <p className="text-muted-foreground">{d}</p>
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {SHOTS.map((s) => (
-            <figure key={s.src}>
-              <BrowserFrame>
-                <img
-                  src={`${IMG}/${s.src}.webp`}
-                  alt={s.alt}
-                  width={1280}
-                  height={800}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[16/10] w-full object-cover object-top"
-                />
-              </BrowserFrame>
-            </figure>
-          ))}
-        </div>
-
-        <div className="mt-6 grid gap-6 md:grid-cols-[2fr_1fr_1fr]">
-          <figure>
-            <BrowserFrame>
-              <img
-                src={`${IMG}/chequetto-rinoplastia.webp`}
-                alt="Página de rinoplastia do site do Dr. Chequetto"
-                width={1280}
-                height={800}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[16/10] w-full object-cover object-top"
-              />
-            </BrowserFrame>
-          </figure>
-          {[
-            ['chequetto-celular-topo', 'Topo do site no celular'],
-            ['chequetto-celular-b', 'Lista de procedimentos no celular, em tema claro'],
-          ].map(([src, alt]) => (
-            <figure key={src} className="mx-auto w-full max-w-[220px] md:max-w-none">
-              <div className="overflow-hidden rounded-[1.75rem] border border-border-strong bg-background p-1.5">
-                <img
-                  src={`${IMG}/${src}.webp`}
-                  alt={alt}
-                  width={390}
-                  height={844}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[390/844] w-full rounded-[1.4rem] object-cover object-top"
-                />
-              </div>
-            </figure>
-          ))}
-        </div>
-        <p className="mt-4 text-xs text-muted-foreground">
-          Imagens do site com autorização do cliente. Fotos do Dr. Chequetto e do consultório são próprias; as
-          ilustrativas estão marcadas no próprio site.
-        </p>
       </Section>
 
       <Section labelledBy="potencial-titulo">
