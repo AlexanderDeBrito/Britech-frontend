@@ -9,7 +9,7 @@ import { ROUTES } from '@/lib/contact';
 import { cn } from '@/lib/utils';
 
 const NAV = [
-  { label: 'Serviços', href: ROUTES.servicos, also: [ROUTES.dag, ROUTES.produtos] },
+  { label: 'Serviços', href: ROUTES.servicos, also: [ROUTES.dag, ROUTES.produtos, ROUTES.produtoAllegro, ROUTES.produtoLume, ROUTES.produtoLancamentos] },
   { label: 'Portfólio', href: ROUTES.cases, also: [] as string[] },
   { label: 'Sobre', href: ROUTES.sobre, also: [] as string[] },
   { label: 'Contato', href: ROUTES.contato, also: [] as string[] },

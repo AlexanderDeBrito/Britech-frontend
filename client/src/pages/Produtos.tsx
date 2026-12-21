@@ -1,21 +1,21 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'wouter';
 import { PageHero } from '@/components/PageHero';
-import { ButtonLink } from '@/components/Button';
+import { ButtonLink, buttonClass } from '@/components/Button';
 import { ContactBlock, Reveal, Section, SectionHeader, StepNumber } from '@/components/Section';
 import { ProductShot } from '@/components/ProductShot';
 import { VideoPlayer } from '@/components/DagVideo';
-import { ROUTES, WHATSAPP_MESSAGES } from '@/lib/contact';
+import { ESCUDO_URL, ROUTES, WHATSAPP_MESSAGES } from '@/lib/contact';
 import { LANCAMENTOS, PRODUCTS, RAZAO_SHOTS, RAZAO_TEASER } from '@/lib/products';
 
 const PRINCIPLES = [
   {
-    title: 'Validação antes do lançamento',
-    text: 'Cada produto passa por um piloto com os primeiros clientes, medindo o resultado com dados reais antes de ir para o mercado.',
+    title: 'Usado antes de vendido',
+    text: 'Cada produto passa por uso real antes de ir para o mercado: na própria Britech, como o Allegro IA, ou num piloto com os primeiros clientes.',
   },
   {
-    title: 'Contratação simples',
-    text: 'A proposta é assinar pelo site e começar a usar, sem projeto de implantação e sem fidelidade.',
+    title: 'IA que segue regra',
+    text: 'Os produtos só trabalham com o que a empresa definiu ou enviou. Quando falta informação, avisam em vez de inventar.',
   },
   {
     title: 'IA com revisão humana',
@@ -28,11 +28,11 @@ export default function Produtos() {
     <>
       <PageHero
         eyebrow="Produtos"
-        title="Software pronto, para uma tarefa específica"
-        description="Além dos projetos sob medida, a Britech desenvolve produtos próprios: ferramentas focadas numa tarefa repetitiva, que a IA faz bem quando alguém de confiança revisa o resultado."
+        title="Produtos próprios, rodando e com nome"
+        description="Além dos projetos sob medida, a Britech desenvolve produtos próprios: ferramentas focadas numa tarefa repetitiva, com IA que segue regra, não inventa e chama o time quando precisa."
         actions={
-          <ButtonLink href={ROUTES.produtoLancamentos} size="lg">
-            Conhecer o Razão
+          <ButtonLink href={ROUTES.produtoAllegro} size="lg">
+            Conhecer o Allegro IA
             <ArrowRight size={18} aria-hidden="true" />
           </ButtonLink>
         }
@@ -41,14 +41,25 @@ export default function Produtos() {
       <Section labelledBy="lista-titulo">
         <SectionHeader
           id="lista-titulo"
-          eyebrow="Em validação"
-          title="Começando por escritórios de contabilidade"
-          lead="Um produto e um público de cada vez. Os próximos vêm depois que este estiver provado com clientes reais."
+          eyebrow="Nossos produtos"
+          title="Um produto para cada tarefa"
+          lead="Cada um resolve uma tarefa do dia a dia de um público específico. O status de cada produto está no card."
         />
-        <ul className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <ul className="grid gap-6 lg:grid-cols-2">
           {PRODUCTS.map((p) => (
             <li key={p.slug}>
               <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 sm:p-8">
+                {p.image && (
+                  <img
+                    src={p.image.src}
+                    alt={p.image.alt}
+                    width={p.image.width}
+                    height={p.image.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="mb-8 w-full rounded-xl border border-border"
+                  />
+                )}
                 {p.slug === LANCAMENTOS.slug &&
                   (RAZAO_TEASER ? (
                     <VideoPlayer video={RAZAO_TEASER} className="mb-8" />
@@ -76,17 +87,25 @@ export default function Produtos() {
             </li>
           ))}
           <li>
-            <div className="flex h-full flex-col justify-center rounded-2xl border border-dashed border-border-strong p-8">
-              <h3 className="mb-3 text-lg">Próximos produtos</h3>
-              <p className="text-muted-foreground">
-                Estamos estudando outras tarefas do dia a dia de escritórios contábeis, como a cobrança de documentos dos
-                clientes pelo WhatsApp. Se você tem uma dor que mereceria um produto, conte para a gente.
+            <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 sm:p-8">
+              <p className="mb-4 font-mono text-xs text-primary">Acesso antecipado</p>
+              <p className="mb-1 text-sm text-muted-foreground">Pequenas e médias empresas</p>
+              <h3 className="mb-1 text-h2">
+                <a href={ESCUDO_URL} className="text-foreground no-underline hover:text-primary">
+                  Escudo IA
+                </a>
+              </h3>
+              <p className="mb-5 text-sm text-muted-foreground">Governança de IA e LGPD</p>
+              <p className="mb-3 text-lg font-medium">Use IA na sua empresa sem vazar dados de clientes.</p>
+              <p className="mb-8 text-muted-foreground">
+                Política de uso de IA, alertas de dados sensíveis e controle, para a empresa usar IA com segurança e em
+                dia com a LGPD.
               </p>
-              <Link href={ROUTES.contato} className="mt-6 inline-flex items-center gap-2 font-medium text-primary no-underline">
-                Fale conosco
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            </div>
+              <a href={ESCUDO_URL} className={`${buttonClass('primary')} mt-auto self-start`}>
+                Conhecer o Escudo IA
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+            </article>
           </li>
         </ul>
       </Section>
@@ -111,9 +130,9 @@ export default function Produtos() {
 
       <ContactBlock
         formName="produtos-rodape"
-        title="Tem um escritório de contabilidade? Teste com 1 extrato"
-        text="Mande um extrato de um cliente, com os dados sensíveis cobertos, e veja os lançamentos classificados no plano de contas dele."
-        whatsappMessage={WHATSAPP_MESSAGES.lancamentosTeste}
+        title="Quer saber qual produto encaixa na sua empresa?"
+        text="No diagnóstico grátis a gente entende a sua rotina e mostra se um produto pronto resolve ou se vale um sistema sob medida."
+        whatsappMessage={WHATSAPP_MESSAGES.diagnostico}
       />
     </>
   );

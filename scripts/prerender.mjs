@@ -55,7 +55,7 @@ async function main() {
   await buildSsrBundle();
 
   const entry = pathToFileURL(path.join(ssrOut, 'entry-server.js')).href;
-  const { render, INDEXABLE_PATHS, absoluteUrl, getPageSeo, headTagsForPath, renderHeadTags } =
+  const { render, INDEXABLE_PATHS, EXTERNAL_SITEMAP_PAGES, absoluteUrl, getPageSeo, headTagsForPath, renderHeadTags } =
     await import(entry);
 
   const template = await fs.readFile(path.join(clientOut, 'index.html'), 'utf8');
@@ -96,12 +96,22 @@ async function main() {
         '  </url>',
       ].join('\n');
     }),
+    ...EXTERNAL_SITEMAP_PAGES.map((p) =>
+      [
+        '  <url>',
+        `    <loc>${absoluteUrl(p.path)}</loc>`,
+        `    <lastmod>${lastmod}</lastmod>`,
+        `    <changefreq>${p.changefreq}</changefreq>`,
+        `    <priority>${p.priority.toFixed(1)}</priority>`,
+        '  </url>',
+      ].join('\n'),
+    ),
     '</urlset>',
     '',
   ].join('\n');
 
   await fs.writeFile(path.join(clientOut, 'sitemap.xml'), sitemap, 'utf8');
-  log(`sitemap.xml com ${INDEXABLE_PATHS.length} URLs`);
+  log(`sitemap.xml com ${INDEXABLE_PATHS.length + EXTERNAL_SITEMAP_PAGES.length} URLs`);
 
   await fs.rm(ssrOut, { recursive: true, force: true });
   log('concluído');

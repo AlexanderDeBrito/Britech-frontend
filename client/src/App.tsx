@@ -21,6 +21,8 @@ import Diagnostico from "./pages/Diagnostico";
 import Privacidade from "./pages/Privacidade";
 import Produtos from "./pages/Produtos";
 import ProdutoLancamentos from "./pages/ProdutoLancamentos";
+import ProdutoAllegro from "./pages/ProdutoAllegro";
+import ProdutoLume from "./pages/ProdutoLume";
 
 function Router() {
   return (
@@ -38,6 +40,8 @@ function Router() {
           <Route path="/servicos" component={Services} />
           <Route path="/produtos" component={Produtos} />
           <Route path="/produtos/assistente-de-lancamentos" component={ProdutoLancamentos} />
+          <Route path="/produtos/allegro-ia" component={ProdutoAllegro} />
+          <Route path="/produtos/lume" component={ProdutoLume} />
           <Route path="/sobre" component={About} />
           <Route path="/cases" component={Cases} />
           <Route path="/cases/crm-renke" component={CaseRenke} />
