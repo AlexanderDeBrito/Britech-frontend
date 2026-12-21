@@ -1,4 +1,5 @@
 import { PageHero } from '@/components/PageHero';
+import { Testimonials } from '@/components/Testimonials';
 import { CaseCard } from '@/components/CaseCard';
 import { ContactBlock, Reveal, Section } from '@/components/Section';
 import { CASES } from '@/lib/cases';
@@ -25,6 +26,8 @@ export default function Cases() {
           ))}
         </div>
       </Section>
+
+      <Testimonials />
 
       <ContactBlock
         formName="portfolio-rodape"

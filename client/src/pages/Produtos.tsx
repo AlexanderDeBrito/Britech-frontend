@@ -4,6 +4,7 @@ import { PageHero } from '@/components/PageHero';
 import { ButtonLink, buttonClass } from '@/components/Button';
 import { ContactBlock, Reveal, Section, SectionHeader, StepNumber } from '@/components/Section';
 import { ProductShot } from '@/components/ProductShot';
+import { AllegroChat } from '@/components/AllegroChat';
 import { VideoPlayer } from '@/components/DagVideo';
 import { ESCUDO_URL, ROUTES, WHATSAPP_MESSAGES } from '@/lib/contact';
 import { LANCAMENTOS, PRODUCTS, RAZAO_SHOTS, RAZAO_TEASER } from '@/lib/products';
@@ -28,7 +29,7 @@ export default function Produtos() {
     <>
       <PageHero
         eyebrow="Produtos"
-        title="Produtos próprios, rodando e com nome"
+        title="Produtos próprios, cada um para uma tarefa"
         description="Além dos projetos sob medida, a Britech desenvolve produtos próprios: ferramentas focadas numa tarefa repetitiva, com IA que segue regra, não inventa e chama o time quando precisa."
         actions={
           <ButtonLink href={ROUTES.produtoAllegro} size="lg">
@@ -49,6 +50,11 @@ export default function Produtos() {
           {PRODUCTS.map((p) => (
             <li key={p.slug}>
               <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 sm:p-8">
+                {p.slug === 'allegro-ia' && (
+                  <div className="mb-8">
+                    <AllegroChat />
+                  </div>
+                )}
                 {p.image && (
                   <img
                     src={p.image.src}

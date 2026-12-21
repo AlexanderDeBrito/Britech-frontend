@@ -7,9 +7,14 @@ import { CaseCard } from '@/components/CaseCard';
 import { FaqSection } from '@/components/FaqSection';
 import { ContactBlock, Eyebrow, Reveal, Section, SectionHeader, StepNumber } from '@/components/Section';
 import { CASES } from '@/lib/cases';
-import { ROUTES } from '@/lib/contact';
+import { ESCUDO_URL, ROUTES } from '@/lib/contact';
 import { LEAD_FORM_ID } from '@/lib/lead-anchor';
-import { STEPS } from '@/lib/content';
+import { HEADLINES, HEADLINE_ATIVA, METHOD_NAME, STEPS } from '@/lib/content';
+import { OperationPanel } from '@/components/OperationPanel';
+import { Segments } from '@/components/Segments';
+import { RoiCalculator } from '@/components/RoiCalculator';
+import { IntegrationPaths } from '@/components/IntegrationPaths';
+import { Testimonials } from '@/components/Testimonials';
 
 const OFFER = [
   {
@@ -76,21 +81,49 @@ function ChatExample() {
   );
 }
 
+const HEADLINE = HEADLINES[HEADLINE_ATIVA];
+
+const OWN_PRODUCTS = [
+  {
+    tag: 'Atendimento no WhatsApp',
+    title: 'Allegro IA',
+    text: 'Atende e faz a triagem no WhatsApp com persona humanizada, segue as regras da empresa e chama o time com o resumo. É ele que atende o WhatsApp da Britech.',
+    href: ROUTES.produtoAllegro,
+    cta: 'Conhecer o Allegro IA',
+    external: false,
+  },
+  {
+    tag: 'Para agências',
+    title: 'Lume',
+    text: 'Monta sites e landing pages com IA a partir do material de cada cliente, confere tudo antes de publicar e não inventa conteúdo.',
+    href: ROUTES.produtoLume,
+    cta: 'Conhecer a Lume',
+    external: false,
+  },
+  {
+    tag: 'Governança e LGPD · acesso antecipado',
+    title: 'Escudo IA',
+    text: 'Política de uso de IA, alertas de dados sensíveis e controle, para a empresa usar IA sem vazar dados de clientes.',
+    href: ESCUDO_URL,
+    cta: 'Conhecer o Escudo IA',
+    external: true,
+  },
+];
+
 export default function Home() {
   return (
     <>
       {/* Hero com o formulário ao lado */}
       <section aria-labelledby="hero-titulo" className="relative isolate overflow-hidden">
         <HeroBackdrop />
-        <div className="container grid gap-12 pb-20 pt-12 md:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16 lg:pb-28">
-          <div>
+        <div className="container grid gap-12 pb-20 pt-12 md:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-x-16 lg:gap-y-10 lg:pb-28">
+          <div className="lg:col-start-1 lg:row-start-1">
             <Eyebrow className="animate-enter">Software sob medida · Blumenau/SC</Eyebrow>
-            <h1 id="hero-titulo" className="animate-rise max-w-[15ch]">
-              Sistemas, sites e automações com IA para a sua empresa
+            <h1 id="hero-titulo" className="animate-rise max-w-[18ch]">
+              {HEADLINE.title}
             </h1>
             <p className="animate-enter mt-6 max-w-xl text-lead text-muted-foreground [animation-delay:120ms]">
-              Criamos o software que a sua empresa precisa para vender e atender melhor, sem planilha e sem
-              retrabalho. Com IA que segue regra, não inventa e chama o time quando precisa.
+              {HEADLINE.subtitle}
             </p>
             <ul className="animate-enter mt-8 flex flex-col gap-3 text-sm [animation-delay:200ms] sm:flex-row sm:flex-wrap sm:gap-x-6">
               {['Diagnóstico grátis e sem compromisso', 'Você fala direto com quem desenvolve', 'Atendemos todo o Brasil'].map(
@@ -104,7 +137,7 @@ export default function Home() {
             </ul>
           </div>
 
-          <div id={LEAD_FORM_ID} className="animate-enter [animation-delay:150ms]">
+          <div id={LEAD_FORM_ID} className="animate-enter [animation-delay:150ms] lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <BeamCard>
               <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
               <h2 className="mb-1.5 text-h3">Agende seu diagnóstico grátis</h2>
@@ -115,8 +148,12 @@ export default function Home() {
               </div>
             </BeamCard>
           </div>
+
+          <OperationPanel className="animate-enter [animation-delay:250ms] lg:col-start-1 lg:row-start-2 lg:max-w-xl" />
         </div>
       </section>
+
+      <Segments />
 
       {/* O que fazemos */}
       <Section labelledBy="oferta-titulo">
@@ -143,6 +180,8 @@ export default function Home() {
           <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </Section>
+
+      <RoiCalculator />
 
       {/* IA com regra */}
       <Section labelledBy="ia-titulo">
@@ -177,9 +216,9 @@ export default function Home() {
       <Section labelledBy="como-titulo">
         <SectionHeader
           id="como-titulo"
-          eyebrow="Como funciona"
-          title="Do primeiro papo ao sistema funcionando"
-          lead="Você sabe o que vai receber, quanto vai custar e quando, antes de assinar qualquer coisa."
+          eyebrow={`Como funciona · ${METHOD_NAME}`}
+          title="Do primeiro papo à operação acompanhada"
+          lead="Você sabe o que vai receber, quanto vai custar e quando, antes de assinar qualquer coisa. Depois de no ar, a mensalidade é a operação acompanhada: a gente monitora e evolui com você, todo mês."
         />
         <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
@@ -190,6 +229,54 @@ export default function Home() {
             </Reveal>
           ))}
         </ol>
+      </Section>
+
+      <IntegrationPaths />
+
+      {/* Produtos próprios */}
+      <Section labelledBy="produtos-titulo">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeader
+            id="produtos-titulo"
+            eyebrow="Produtos próprios"
+            title="Produtos próprios, cada um para uma tarefa"
+            lead="Além do sob medida, a Britech tem produtos próprios para tarefas que se repetem em muitas empresas."
+          />
+          <Link href={ROUTES.produtos} className="mb-12 inline-flex shrink-0 items-center gap-2 font-medium text-primary no-underline md:mb-14">
+            Ver todos os produtos
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          {OWN_PRODUCTS.map((p, i) => {
+            const inner = (
+              <>
+                <p className="mb-4 font-mono text-xs text-muted-foreground">{p.tag}</p>
+                <h3 className="mb-3">{p.title}</h3>
+                <p className="mb-8 text-muted-foreground">{p.text}</p>
+                <span className="mt-auto inline-flex items-center gap-2 text-sm font-medium text-primary">
+                  {p.cta}
+                  <ArrowUpRight size={16} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
+              </>
+            );
+            const cls =
+              'group flex h-full flex-col rounded-2xl border border-border bg-card p-7 text-foreground no-underline transition-colors hover:border-border-strong md:p-8';
+            return (
+              <Reveal key={p.title} delay={i * 80}>
+                {p.external ? (
+                  <a href={p.href} className={cls}>
+                    {inner}
+                  </a>
+                ) : (
+                  <Link href={p.href} className={cls}>
+                    {inner}
+                  </Link>
+                )}
+              </Reveal>
+            );
+          })}
+        </div>
       </Section>
 
       {/* Portfólio */}
@@ -289,6 +376,8 @@ export default function Home() {
           </div>
         </div>
       </Section>
+
+      <Testimonials />
 
       <FaqSection />
 
