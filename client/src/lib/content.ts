@@ -47,7 +47,7 @@ export const HEADLINE_ATIVA: keyof typeof HEADLINES = 'atual';
 /* Método                                                                      */
 /* -------------------------------------------------------------------------- */
 
-export const METHOD_NAME = 'Método Britech';
+export const METHOD_NAME = 'Método circuito';
 
 /** Etapas do trabalho com empresas (home, serviços, diagnóstico). */
 export const STEPS = [

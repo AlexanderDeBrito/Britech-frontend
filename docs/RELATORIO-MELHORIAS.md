@@ -30,7 +30,7 @@ Tudo foi feito na branch `claude/ecstatic-carson-uiquil` e está num PR. Nada fo
   - resultados: o custo mensal das tarefas manuais, o potencial de economia e as vendas que podem estar ficando na mesa;
   - as premissas e o aviso de estimativa ficam na tela;
   - os botões levam ao formulário de diagnóstico ou ao WhatsApp.
-- **Método nomeado:** "Método Britech" (`lib/content.ts`), com 4 etapas: diagnóstico grátis, proposta por escrito, implantação em etapas e operação acompanhada. A mensalidade agora é descrita como operação acompanhada, não como manutenção. Aparece na home, em serviços e no diagnóstico.
+- **Método nomeado:** "Método circuito" (`lib/content.ts`), com 4 etapas: diagnóstico grátis, proposta por escrito, implantação em etapas e operação acompanhada. A mensalidade agora é descrita como operação acompanhada, não como manutenção. Aparece na home e em serviços.
 - **Com ou sem API** (`components/IntegrationPaths.tsx`, na home e em serviços): quando o sistema tem API, a gente integra; quando não tem, opera na tela com monitoramento; quando o sistema não existe ou não serve, a Britech constrói.
 - **Depoimentos** (`lib/testimonials.ts` + `components/Testimonials.tsx`): a estrutura está pronta, com o campo de autorização obrigatório. A lista está vazia, então a seção não aparece. Os cases continuam como estavam.
 
@@ -41,7 +41,7 @@ Tudo foi feito na branch `claude/ecstatic-carson-uiquil` e está num PR. Nada fo
 3. Se o CNPJ vai para o rodapé e para a política: preencher `CNPJ` em `lib/contact.ts`.
 4. Preços e planos da Lume e do Allegro IA: hoje não há nenhum no site.
 5. Depoimentos: só de cliente real, com autorização por escrito.
-6. O nome "Método Britech" é uma proposta. Pode trocar por outro.
+6. Nome do método aprovado: "Método circuito".
 
 ## Dados que não consegui verificar
 
