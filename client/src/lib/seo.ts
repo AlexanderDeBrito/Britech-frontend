@@ -1,5 +1,5 @@
 import { CASES } from './cases';
-import { CONTACT } from './contact';
+import { ADDRESS, CONTACT, LEGAL_NAME } from './contact';
 import { FAQ, HOME_FAQ, type FaqItem } from './faq';
 import { LANCAMENTOS, LANCAMENTOS_FAQ, PRODUCTS, RAZAO_SHOTS, RAZAO_SHOT_CAPTION, RAZAO_TEASER, RAZAO_VIDEO, type RazaoVideo } from './products';
 import { DAG_VIDEO } from './dag';
@@ -9,6 +9,8 @@ export const SITE = {
   url: 'https://britechsolucoes.com',
   name: 'Britech',
   legalName: 'Britech Soluções',
+  /** Razão social registrada (JSON-LD). */
+  registeredName: LEGAL_NAME,
   tagline: 'Sistemas, sites e automações com IA para pequenas e médias empresas.',
   locale: 'pt_BR',
   lang: 'pt-BR',
@@ -19,7 +21,7 @@ export const SITE = {
   region: 'SC',
   regionName: 'Santa Catarina',
   country: 'BR',
-  postalCode: '89010-000',
+  postalCode: ADDRESS.postalCode,
   latitude: -26.9194,
   longitude: -49.0661,
 } as const;
@@ -111,7 +113,8 @@ export function organizationNode(): Record<string, unknown> {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': ORGANIZATION_ID,
     name: SITE.name,
-    legalName: SITE.legalName,
+    legalName: SITE.registeredName,
+    alternateName: SITE.legalName,
     url: SITE.url,
     description:
       'Empresa de desenvolvimento de software de Blumenau (SC) que cria sistemas, sites e automações com IA para pequenas e médias empresas, com IA que segue regra, não inventa e chama o time quando precisa. Também implanta o DAG (Desenvolvimento Autônomo Governado) em times de tecnologia e desenvolve o Razão, assistente de lançamentos de extrato para escritórios contábeis.',
@@ -129,6 +132,7 @@ export function organizationNode(): Record<string, unknown> {
     },
     address: {
       '@type': 'PostalAddress',
+      streetAddress: `${ADDRESS.street} - ${ADDRESS.district}`,
       addressLocality: SITE.city,
       addressRegion: SITE.region,
       postalCode: SITE.postalCode,
@@ -141,7 +145,7 @@ export function organizationNode(): Record<string, unknown> {
     },
     areaServed: AREA_SERVED,
     knowsLanguage: ['pt-BR'],
-    sameAs: [CONTACT.linkedin],
+    sameAs: [CONTACT.linkedin, CONTACT.instagram],
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -372,11 +376,13 @@ export const PAGES: Record<string, PageSeo> = {
       })),
   }),
   '/produtos': page('/produtos', ['Produtos'], {
-    title: 'Produtos Britech: software pronto com IA',
+    title: 'Produtos Britech: Allegro IA, Lume, Escudo IA e Razão',
     description:
-      'Software que a Britech constrói e leva ao mercado. Primeiro: o Razão, que classifica extratos no plano de contas de cada cliente, em validação.',
+      'Produtos próprios da Britech: Allegro IA no atendimento de WhatsApp, Lume para agências criarem páginas com IA, Escudo IA para governança e o Razão.',
     keywords: [
       'produtos britech',
+      'atendimento whatsapp com ia',
+      'landing page com ia para agências',
       'software para escritório de contabilidade',
       'classificação de extrato bancário',
       'automação contábil com ia',
@@ -422,6 +428,61 @@ export const PAGES: Record<string, PageSeo> = {
       ],
     },
     ['/produtos', '/produtos/assistente-de-lancamentos'],
+  ),
+  '/produtos/allegro-ia': page(
+    '/produtos/allegro-ia',
+    ['Produtos', 'Allegro IA'],
+    {
+      title: 'Allegro IA: atendimento no WhatsApp com IA que segue regra | Britech',
+      description:
+        'Allegro IA atende e faz a triagem do WhatsApp com persona humanizada, segue as regras da empresa e chama o time com o resumo da conversa. Diagnóstico grátis.',
+      keywords: ['atendimento whatsapp com ia', 'chatbot whatsapp para empresas', 'triagem de leads whatsapp', 'allegro ia'],
+      changefreq: 'monthly',
+      priority: 0.9,
+      graph: () => [
+        {
+          '@type': 'Service',
+          '@id': `${SITE.url}/produtos/allegro-ia/#service`,
+          name: 'Allegro IA',
+          serviceType: 'Atendimento e triagem no WhatsApp com IA',
+          description:
+            'Atendimento e triagem de conversas no WhatsApp com persona humanizada, seguindo as regras da empresa, qualificando o contato e passando para o time com o resumo da conversa.',
+          provider: { '@id': ORGANIZATION_ID },
+          areaServed: AREA_SERVED,
+        },
+      ],
+    },
+    ['/produtos', '/produtos/allegro-ia'],
+  ),
+  '/produtos/lume': page(
+    '/produtos/lume',
+    ['Produtos', 'Lume'],
+    {
+      title: 'Lume para agências: páginas premium com IA, sem inventar | Britech',
+      description:
+        'A Lume monta sites e landing pages para os clientes da sua agência a partir do material deles, com revisão antes de publicar e sem inventar conteúdo.',
+      keywords: ['landing page com ia para agências', 'criar landing page com ia', 'plataforma de páginas para agências', 'lume'],
+      changefreq: 'monthly',
+      priority: 0.9,
+      graph: () => [
+        {
+          '@type': 'SoftwareApplication',
+          '@id': `${SITE.url}/produtos/lume/#software`,
+          name: 'Lume',
+          url: absoluteUrl('/produtos/lume'),
+          image: absoluteUrl('/images/portfolio/lume-biblioteca.webp'),
+          description:
+            'Plataforma para agências montarem sites e landing pages com IA a partir do material de cada cliente, com conferência antes de publicar e aprovação por link de revisão.',
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web',
+          inLanguage: SITE.lang,
+          audience: { '@type': 'BusinessAudience', audienceType: 'Agências de marketing' },
+          creator: { '@id': ORGANIZATION_ID },
+          publisher: { '@id': ORGANIZATION_ID },
+        },
+      ],
+    },
+    ['/produtos', '/produtos/lume'],
   ),
   '/cases': page('/cases', ['Portfólio'], {
     title: 'Portfólio: projetos no ar | Britech',
@@ -554,6 +615,14 @@ export const PAGES: Record<string, PageSeo> = {
 export const INDEXABLE_PATHS = Object.values(PAGES)
   .filter((p) => !p.noindex)
   .map((p) => p.path);
+
+/**
+ * Páginas do mesmo domínio publicadas fora deste projeto. Entram no sitemap,
+ * mas não são pré-renderizadas aqui.
+ */
+export const EXTERNAL_SITEMAP_PAGES = [
+  { path: '/escudo-ia', changefreq: 'monthly', priority: 0.7 },
+] as const;
 
 export const getPageSeo = (path: string): PageSeo => {
   const clean = path.replace(/\/+$/, '') || '/';

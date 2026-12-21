@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import { PageHero } from '@/components/PageHero';
-import { Confirmar, ContactBlock } from '@/components/Section';
-import { CONTACT } from '@/lib/contact';
+import { ContactBlock } from '@/components/Section';
+import { ADDRESS, CNPJ, CONTACT, LEGAL_NAME } from '@/lib/contact';
 import { TRACKING_ENABLED } from '@/lib/tracking-config';
 import { openConsentBanner } from '@/lib/consent';
 
-const UPDATED_AT = '16 de dezembro de 2026';
+const UPDATED_AT = '20 de dezembro de 2026';
 
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -47,12 +47,14 @@ export default function Privacidade() {
       <div className="container max-w-3xl space-y-10 pb-20">
         <Block id="controlador" title="1. Quem é o controlador">
           <p>
-            O controlador dos dados é a <strong>Britech Soluções</strong>, empresa de desenvolvimento de software com
-            sede em Blumenau, Santa Catarina, Brasil. <Confirmar>CONFIRMAR: razão social e CNPJ</Confirmar>
+            O controlador dos dados é <strong>{LEGAL_NAME}</strong>
+            {CNPJ ? <>, CNPJ {CNPJ},</> : null} que atua com o nome <strong>Britech Soluções</strong>: empresa de
+            desenvolvimento de software com endereço na {ADDRESS.street}, {ADDRESS.district}, {ADDRESS.city}/
+            {ADDRESS.region}, CEP {ADDRESS.postalCode}, Brasil.
           </p>
           <p>
-            Encarregado pelo tratamento de dados: <Confirmar>CONFIRMAR: nome do encarregado</Confirmar>. Para qualquer
-            assunto sobre privacidade, escreva para <Email />.
+            Canal de atendimento ao titular: para qualquer assunto sobre privacidade e dados pessoais, inclusive para
+            exercer os seus direitos, escreva para <Email />.
           </p>
         </Block>
 
@@ -62,6 +64,12 @@ export default function Privacidade() {
             descreve e, se quiser, e-mail. Junto com o envio vão dados técnicos de origem: de qual página você enviou,
             os parâmetros de campanha do link pelo qual chegou ao site (por exemplo utm_source, utm_campaign, gclid e
             fbclid), a página de entrada, o site de onde veio e um código único do envio.
+          </p>
+          <p>
+            <strong>Atendimento no WhatsApp com o Allegro IA.</strong> O nosso número oficial de WhatsApp é atendido
+            primeiro pelo Allegro IA, o assistente de atendimento da Britech. Ele lê as mensagens que você envia para
+            responder dúvidas dentro das regras da empresa, entender o que você precisa e passar a conversa para uma
+            pessoa do time, com um resumo do que foi conversado.
           </p>
           <p>
             <strong>WhatsApp.</strong> Ao enviar o formulário, o site também abre o WhatsApp com uma mensagem pronta
@@ -121,6 +129,9 @@ export default function Privacidade() {
         <Block id="finalidade" title="4. Para que usamos os dados">
           <ul>
             <li>responder ao seu contato e agendar o diagnóstico ou outras conversas que você pediu;</li>
+            <li>
+              no WhatsApp, fazer o primeiro atendimento com o Allegro IA e passar a conversa para o time, com o resumo;
+            </li>
             <li>preparar e negociar propostas, quando for o caso;</li>
             <li>saber por qual canal ou campanha você chegou, para investir melhor em divulgação;</li>
             <li>com o seu aceite, medir os resultados de anúncios na Meta e no Google;</li>
@@ -134,7 +145,7 @@ export default function Privacidade() {
           <ul>
             <li>
               <strong>Procedimentos preliminares a um contrato</strong>, a pedido do titular (art. 7º, V): responder ao
-              contato, agendar conversas e preparar propostas.
+              contato, inclusive pelo Allegro IA no WhatsApp, agendar conversas e preparar propostas.
             </li>
             <li>
               <strong>Legítimo interesse</strong> (art. 7º, IX): registrar a origem do contato, métricas agregadas e
@@ -158,8 +169,12 @@ export default function Privacidade() {
               <strong>Cloudflare</strong>: hospedagem do site, recebimento do formulário e métricas agregadas.
             </li>
             <li>
-              <strong>Sistema de gestão de contatos (CRM)</strong>, que recebe os dados do formulário.{' '}
-              <Confirmar>CONFIRMAR: nome do CRM</Confirmar>
+              <strong>Sistema de gestão de contatos (CRM)</strong>: guarda os dados do formulário e o histórico do
+              atendimento, para o nosso time acompanhar cada contato.
+            </li>
+            <li>
+              <strong>Provedores de modelos de inteligência artificial</strong> usados pelo Allegro IA: recebem o texto
+              da conversa só para gerar a resposta e o resumo do atendimento.
             </li>
             <li>
               <strong>Resend</strong>: envio do aviso de novo contato por e-mail para a nossa equipe.

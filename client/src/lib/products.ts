@@ -13,6 +13,8 @@ export interface Product {
   status: string;
   summary: string;
   href: string;
+  /** Imagem do card em /produtos/ (o Razão usa o vídeo). */
+  image?: { src: string; alt: string; width: number; height: number };
 }
 
 /**
@@ -23,6 +25,34 @@ export interface Product {
  * com todos os sistemas", data de lançamento, preço ou nome de concorrente.
  */
 export const PRODUCTS: Product[] = [
+  {
+    slug: 'allegro-ia',
+    name: 'Allegro IA',
+    descriptor: 'Atendimento e triagem no WhatsApp',
+    tagline: 'O WhatsApp respondido na hora, sem inventar nada.',
+    audience: 'Empresas que vendem e atendem pelo WhatsApp',
+    status: 'Em operação no WhatsApp da própria Britech',
+    summary:
+      'Atende com uma persona humanizada, segue as regras da empresa, qualifica o contato e chama o time com o resumo da conversa quando precisa.',
+    href: ROUTES.produtoAllegro,
+  },
+  {
+    slug: 'lume',
+    name: 'Lume',
+    descriptor: 'Páginas com IA para agências',
+    tagline: 'Páginas premium a partir do material do cliente.',
+    audience: 'Agências que criam páginas para vários clientes',
+    status: 'No ar',
+    summary:
+      'Monta sites e landing pages a partir dos insumos de cada cliente, só com fatos que estão neles, e passa por revisão antes de publicar.',
+    href: ROUTES.produtoLume,
+    image: {
+      src: '/images/portfolio/lume-biblioteca.webp',
+      alt: 'Biblioteca da Lume com a página da Clínica Sorriso Norte e o relatório da guarda ao lado',
+      width: 1280,
+      height: 609,
+    },
+  },
   {
     slug: 'assistente-de-lancamentos',
     name: 'Razão',
@@ -37,7 +67,7 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-export const LANCAMENTOS = PRODUCTS[0];
+export const LANCAMENTOS = PRODUCTS.find((p) => p.slug === 'assistente-de-lancamentos')!;
 
 export interface ProductShot {
   /** Base do arquivo em /images/produtos/ (gera -1600.webp e -960.webp). */

@@ -4,7 +4,8 @@ import { PageHero } from '@/components/PageHero';
 import { ContactBlock, Reveal, Section, SectionHeader, StepNumber } from '@/components/Section';
 import { RENKE_MAIN } from '@/lib/dag';
 import { ROUTES } from '@/lib/contact';
-import { STEPS } from '@/lib/content';
+import { METHOD_NAME, STEPS } from '@/lib/content';
+import { IntegrationPaths } from '@/components/IntegrationPaths';
 
 const SIGNS = [
   'Pedido e orçamento se perdem no meio das conversas do WhatsApp.',
@@ -120,9 +121,9 @@ export default function Services() {
       <Section labelledBy="como-titulo">
         <SectionHeader
           id="como-titulo"
-          eyebrow="Como trabalhamos"
-          title="Implantação e acompanhamento, sem surpresa"
-          lead="Você paga a implantação do que for construído e uma mensalidade para manter tudo funcionando e evoluindo. Os valores vêm na proposta, depois do diagnóstico."
+          eyebrow={`Como trabalhamos · ${METHOD_NAME}`}
+          title="Implantação e operação acompanhada, sem surpresa"
+          lead="Você paga a implantação do que for construído e uma mensalidade de operação acompanhada: a gente monitora o que está rodando e evolui com você todo mês. Os valores vêm na proposta, depois do diagnóstico."
         />
         <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
@@ -134,6 +135,8 @@ export default function Services() {
           ))}
         </ol>
       </Section>
+
+      <IntegrationPaths />
 
       <Section labelledBy="publicos-titulo">
         <SectionHeader
