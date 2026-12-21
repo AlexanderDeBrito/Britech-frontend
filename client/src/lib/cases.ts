@@ -32,7 +32,7 @@ export const CASES: CaseItem[] = [
     title: 'Lume',
     category: 'Plataforma web · no ar',
     description:
-      'Plataforma que monta sites e landing pages com IA a partir do material de cada cliente, e confere tudo antes de publicar. No case, a página da Clínica Sorriso Norte e o site do Dr. Thiago Chequetto.',
+      'Plataforma que monta sites e landing pages com IA a partir do material de cada cliente, e confere tudo antes de publicar. No case, a página da Clínica Sorriso Norte e uma vitrine de conceitos demonstrativos.',
     delivered: ['Sistema web', 'Páginas com IA', 'Guarda antes de publicar'],
     status: 'no-ar',
     image: {

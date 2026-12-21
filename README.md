@@ -47,7 +47,7 @@ dist/public/
 | Produtos (lista, textos, FAQ, capturas e vídeos do Razão) | `client/src/lib/products.ts` (`RAZAO_SHOTS`, `RAZAO_VIDEO` = vídeo principal da página do produto, `RAZAO_TEASER` = teaser do card em /produtos/); imagens em `client/public/images/produtos/`, vídeos e posters em `client/public/videos/`. O `razao-como-funciona.mp4` publicado é uma versão editada do original, sem o aviso de preço da tela Início do protótipo |
 | Vídeo explicativo do DAG (seção só aparece quando preenchido) | `DAG_VIDEO` em `client/src/lib/dag.ts` |
 | Fluxo, gates e números do DAG / case CRM Renke | `client/src/lib/dag.ts` |
-| Cards do portfólio (Lume, Dr. Chequetto, CRM Renke) | `client/src/lib/cases.ts`; imagens em `client/public/images/portfolio/` |
+| Cards do portfólio (Lume, WhatsApp inteligente, CRM Renke) | `client/src/lib/cases.ts`; imagens em `client/public/images/portfolio/` |
 | Tags de `<head>` geradas para todas as páginas | `client/src/lib/seo-head.ts` |
 | `robots.txt`, `_headers`, `_redirects`, manifest | `client/public/` |
 

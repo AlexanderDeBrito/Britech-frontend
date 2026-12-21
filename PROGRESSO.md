@@ -21,7 +21,7 @@ Arquivo de continuidade. Se a sessão cair, quem retomar começa por aqui.
 - O vídeo do DAG fica. O case CRM Renke (números e vídeo) fica.
 - Previva e Troca Fácil saem.
 - Produtos próprios no ar entram como cases do Portfólio (Lume), sem dizer
-  que são da Britech. Dr. Chequetto e Lume confirmados.
+  que são da Britech. cliente da área médica (removido do site em 20/12/2026) e Lume confirmados.
 - Leads: webhook do CRM **sem destino por enquanto**; e-mail via Resend; o
   formulário também abre o WhatsApp com a mensagem pronta.
 - Público: dono de pequena e média empresa primeiro; times de tecnologia (DAG)
@@ -44,7 +44,7 @@ Arquivo de continuidade. Se a sessão cair, quem retomar começa por aqui.
 
 ## Pendências [CONFIRMAR]
 
-- Dr. Chequetto: link do site, área de atuação, o que foi entregue, print e autorização.
+- cliente da área médica (removido do site em 20/12/2026): link do site, área de atuação, o que foi entregue, print e autorização.
 - Lume: frase de apresentação.
 - Privacidade: razão social e CNPJ, nome do encarregado (LGPD), nome do CRM.
 - Sobre: conferir "2018", "8 empresas", "2023".

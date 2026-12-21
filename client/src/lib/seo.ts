@@ -542,8 +542,8 @@ export const PAGES: Record<string, PageSeo> = {
     {
       title: 'Case Lume: sites e landing pages com IA, sem inventar nada | Britech',
       description:
-        'Como a Lume monta sites e landing pages com IA a partir do material de cada cliente e confere tudo antes de publicar. Páginas geradas: Clínica Sorriso Norte e o site do Dr. Thiago Chequetto.',
-      keywords: ['lume', 'landing page com ia', 'criar páginas de captação', 'site para médico', 'case lume'],
+        'Como a Lume monta sites e landing pages com IA a partir do material de cada cliente e confere tudo antes de publicar. Páginas geradas: Clínica Sorriso Norte e uma vitrine de conceitos demonstrativos.',
+      keywords: ['lume', 'landing page com ia', 'criar páginas de captação', 'conceitos de site premium', 'case lume'],
       changefreq: 'monthly',
       priority: 0.8,
       graph: () => [

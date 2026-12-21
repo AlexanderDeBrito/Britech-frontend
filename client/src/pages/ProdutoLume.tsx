@@ -123,8 +123,8 @@ export default function ProdutoLume() {
               Veja páginas geradas na Lume
             </h2>
             <p className="text-lead text-muted-foreground">
-              No case, a página de referência da Clínica Sorriso Norte e o site do Dr. Thiago Chequetto, cirurgião
-              facial em São Paulo, ajustado às regras de publicidade médica do CFM.
+              No case, a página de referência da Clínica Sorriso Norte e uma vitrine de conceitos demonstrativos
+              em fotografia, odontologia, restaurante e confeitaria e estética.
             </p>
           </div>
           <div className="flex flex-col gap-3">

@@ -10,11 +10,36 @@ import { LUME_FEATURES as FEATURES, LUME_STEPS as STEPS } from '@/lib/lume';
 
 const IMG = '/images/portfolio';
 
-const SHOTS = [
-  { src: 'chequetto-topo', alt: 'Topo do site do Dr. Thiago Chequetto, montado na Lume' },
-  { src: 'chequetto-procedimentos', alt: 'Seção de procedimentos do site, em tema claro, com rinoplastia em destaque' },
-  { src: 'chequetto-rosto', alt: 'Seção "O rosto como um conjunto", com fotos do Dr. Chequetto no consultório' },
-  { src: 'chequetto-jornada', alt: 'Jornada do paciente em cinco etapas, da primeira conversa ao pós-operatório' },
+/** Conceitos demonstrativos gerados na Lume. Não são clientes. */
+const CONCEPTS = [
+  {
+    file: 'conceito-fotografia',
+    segment: 'Fotografia',
+    direction: 'Editorial escuro com dourado, título serifado grande e as fotos em sequência logo abaixo.',
+    alt: 'Conceito demonstrativo de site para fotografia, gerado na Lume: fundo escuro, título serifado com destaque dourado e fotos de casamento, gestante e recém-nascido',
+    height: 720,
+  },
+  {
+    file: 'conceito-odontologia',
+    segment: 'Odontologia',
+    direction: 'Clínica premium em petróleo e dourado, com a foto do consultório ocupando o topo da página.',
+    alt: 'Conceito demonstrativo de site para clínica odontológica, gerado na Lume: foto de consultório claro com cadeira odontológica e título serifado em branco e dourado sobre fundo petróleo',
+    height: 619,
+  },
+  {
+    file: 'conceito-restaurante-confeitaria',
+    segment: 'Restaurante e confeitaria',
+    direction: 'Clássico em bordô e dourado, com ornamentos finos e letras de inspiração tradicional.',
+    alt: 'Conceito demonstrativo de site para restaurante e confeitaria, gerado na Lume: fundo bordô, ornamento dourado e título em letras clássicas',
+    height: 560,
+  },
+  {
+    file: 'conceito-estetica',
+    segment: 'Estética',
+    direction: 'Estúdio de beleza em bronze escuro, com ilustração de traço fino ao lado do título.',
+    alt: 'Conceito demonstrativo de site para estúdio de estética, gerado na Lume: fundo bronze escuro, título serifado e ilustração em traço fino de sobrancelha e cílios',
+    height: 568,
+  },
 ];
 
 /** Referências públicas de mercado. Não são resultados da Lume. */
@@ -151,7 +176,7 @@ export default function CaseLume() {
       <PageHero
         eyebrow="Case · Lume"
         title="Lume: páginas de captação montadas com IA, sem inventar nada"
-        description="Uma plataforma para agências criarem sites e landing pages dos seus clientes a partir do material que já têm. Abaixo, duas páginas geradas nela: a Clínica Sorriso Norte e o site do Dr. Thiago Chequetto."
+        description="Uma plataforma para agências criarem sites e landing pages dos seus clientes a partir do material que já têm. Abaixo, a página da Clínica Sorriso Norte e uma vitrine de conceitos demonstrativos gerados nela."
         actions={
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={LUME_URL} target="_blank" rel="noopener noreferrer" className={buttonClass('primary', 'lg')}>
@@ -247,81 +272,42 @@ export default function CaseLume() {
         </div>
       </Section>
 
-      <Section labelledBy="chequetto-titulo">
+      <Section labelledBy="conceitos-titulo">
         <SectionHeader
-          id="chequetto-titulo"
-          eyebrow="Gerado na Lume · Dr. Thiago Chequetto"
-          title="Um site de cirurgia facial, claro, sóbrio e dentro das regras"
-          lead="Cirurgião facial e otorrinolaringologista com consultório em São Paulo e Taubaté. O site foi montado na Lume a partir do material do consultório e ajustado para as regras de publicidade médica do CFM."
+          id="conceitos-titulo"
+          eyebrow="Vitrine · Conceitos gerados na Lume"
+          title="Conceitos com padrão premium"
+          lead="Quatro direções visuais para segmentos diferentes, montadas na Lume para mostrar o acabamento que a plataforma alcança. Cada uma com paleta e tipografia próprias."
         />
-        <div className="grid gap-x-8 gap-y-8 md:grid-cols-3">
-          {[
-            ['Páginas', 'Início, Rinoplastia, outros procedimentos (otoplastia, mentoplastia e lipoenxertia), Sobre e Conteúdos.'],
-            ['Regras do CFM', 'Textos sem promessa de resultado, legenda nas imagens geradas por IA e aviso de riscos no rodapé (Resolução CFM nº 2.336/2023).'],
-            ['Feito para o celular', 'Agendamento direto pelo WhatsApp, com botão fixo no celular, e layout pensado primeiro para a tela pequena.'],
-          ].map(([t, d], i) => (
-            <Reveal key={t} delay={i * 80} className="border-t border-border-strong pt-6">
-              <h3 className="mb-3">{t}</h3>
-              <p className="text-muted-foreground">{d}</p>
+        <p className="mb-10 rounded-xl border border-border-strong bg-card px-5 py-4 text-sm text-muted-foreground">
+          Conceitos demonstrativos gerados na Lume para mostrar o padrão visual da plataforma. Não são clientes nem sites
+          oficiais das empresas retratadas.
+        </p>
+        <div className="grid items-start gap-8 md:grid-cols-2">
+          {CONCEPTS.map(({ file, segment, direction, alt, height }, i) => (
+            <Reveal key={file} delay={(i % 2) * 80}>
+              <figure>
+                <BrowserFrame>
+                  <img
+                    src={`${IMG}/${file}.webp`}
+                    srcSet={`${IMG}/${file}-800.webp 800w, ${IMG}/${file}.webp 1600w`}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    alt={alt}
+                    width={1600}
+                    height={height}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full"
+                  />
+                </BrowserFrame>
+                <figcaption className="mt-4">
+                  <span className="block font-medium text-foreground">{segment}</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">{direction}</span>
+                </figcaption>
+              </figure>
             </Reveal>
           ))}
         </div>
-
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {SHOTS.map((s) => (
-            <figure key={s.src}>
-              <BrowserFrame>
-                <img
-                  src={`${IMG}/${s.src}.webp`}
-                  alt={s.alt}
-                  width={1280}
-                  height={800}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[16/10] w-full object-cover object-top"
-                />
-              </BrowserFrame>
-            </figure>
-          ))}
-        </div>
-
-        <div className="mt-6 grid gap-6 md:grid-cols-[2fr_1fr_1fr]">
-          <figure>
-            <BrowserFrame>
-              <img
-                src={`${IMG}/chequetto-rinoplastia.webp`}
-                alt="Página de rinoplastia do site do Dr. Chequetto"
-                width={1280}
-                height={800}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[16/10] w-full object-cover object-top"
-              />
-            </BrowserFrame>
-          </figure>
-          {[
-            ['chequetto-celular-topo', 'Topo do site no celular'],
-            ['chequetto-celular-b', 'Lista de procedimentos no celular, em tema claro'],
-          ].map(([src, alt]) => (
-            <figure key={src} className="mx-auto w-full max-w-[220px] md:max-w-none">
-              <div className="overflow-hidden rounded-[1.75rem] border border-border-strong bg-background p-1.5">
-                <img
-                  src={`${IMG}/${src}.webp`}
-                  alt={alt}
-                  width={390}
-                  height={844}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[390/844] w-full rounded-[1.4rem] object-cover object-top"
-                />
-              </div>
-            </figure>
-          ))}
-        </div>
-        <p className="mt-4 text-xs text-muted-foreground">
-          Imagens do site com autorização do cliente. Fotos do Dr. Chequetto e do consultório são próprias; as
-          ilustrativas estão marcadas no próprio site.
-        </p>
       </Section>
 
       <Section labelledBy="potencial-titulo">
