@@ -1,6 +1,7 @@
 import { Check } from 'lucide-react';
 import { Link } from 'wouter';
 import { PageHero } from '@/components/PageHero';
+import { AgendarAlternativa } from '@/components/AgendarCta';
 import { LeadForm } from '@/components/LeadForm';
 import { ContactBlock, Reveal, Section, SectionHeader, StepNumber } from '@/components/Section';
 import { ROUTES } from '@/lib/contact';
@@ -35,6 +36,7 @@ export default function Diagnostico() {
             <h2 className="mb-1.5 text-h3">Agende seu diagnóstico grátis</h2>
             <p className="mb-6 text-sm text-muted-foreground">Leva menos de 1 minuto.</p>
             <LeadForm formName="diagnostico-topo" usePresets />
+            <AgendarAlternativa />
           </div>
         }
       />

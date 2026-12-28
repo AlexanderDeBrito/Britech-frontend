@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { Logo } from './Logo';
+import { AgendarCta } from './AgendarCta';
 import { DiagnosticoCta } from './DiagnosticoCta';
 import { buttonClass } from './Button';
 import { ROUTES } from '@/lib/contact';
@@ -75,10 +76,10 @@ export function Header() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <DiagnosticoCta className={buttonClass('primary', 'sm', 'sm:h-10 sm:px-5')}>
-            <span className="sm:hidden">Diagnóstico grátis</span>
-            <span className="hidden sm:inline">Agendar diagnóstico grátis</span>
+          <DiagnosticoCta className={buttonClass('secondary', 'sm', 'hidden lg:inline-flex lg:h-10 lg:px-5')}>
+            Diagnóstico grátis
           </DiagnosticoCta>
+          <AgendarCta className={buttonClass('primary', 'sm', 'sm:h-10 sm:px-5')} />
           <button
             type="button"
             onClick={() => setIsOpen((v) => !v)}

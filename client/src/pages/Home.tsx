@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, Bot, Check, Code2, Globe, UserRound } from 'lucide-react';
 import { Link } from 'wouter';
 import { BeamCard } from '@/components/BeamCard';
+import { AgendarAlternativa } from '@/components/AgendarCta';
 import { LeadForm } from '@/components/LeadForm';
 import { HeroBackdrop } from '@/components/HeroBackdrop';
 import { CaseCard } from '@/components/CaseCard';
@@ -145,6 +146,7 @@ export default function Home() {
                 Conte o principal desafio. A resposta chega no seu WhatsApp em até 1 dia útil.
               </p>
                 <LeadForm formName="home-topo" />
+                <AgendarAlternativa />
               </div>
             </BeamCard>
           </div>
