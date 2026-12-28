@@ -105,6 +105,16 @@ test('outros métodos: 405, sem registro', async () => {
   assert.deepEqual(logs, []);
 });
 
+test('HEAD redireciona, mas não conta como clique', async () => {
+  const { res, pendentes } = await abrir('?origem=site', { method: 'HEAD', env: REGISTRO });
+  await Promise.all(pendentes);
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get('Location'), PADRAO);
+  assert.deepEqual(logs, []);
+  assert.equal(pendentes.length, 0);
+  assert.equal(envios.length, 0);
+});
+
 test('registro (log e envio) só tem quando, origem e user-agent cortado', async () => {
   const { pendentes } = await abrir('?origem=ana&email=maria@example.com', {
     env: REGISTRO,

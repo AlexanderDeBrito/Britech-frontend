@@ -9,6 +9,9 @@
  *                             clique em JSON, assinado em X-Britech-Signature
  *                             (HMAC-SHA256). Sem as duas, nada é enviado
  *
+ * Só GET conta como clique. HEAD responde o mesmo 302 sem registrar nada, para
+ * curl -I e robôs de verificação não inflarem a medição.
+ *
  * Nunca é redirect aberto: nada da query entra no destino. E o registro não
  * leva dado pessoal: só quando, origem (lista fechada) e user-agent. Não
  * acrescente aqui IP, query, referer nem cookies.
@@ -70,6 +73,12 @@ export async function onRequest(context: Ctx): Promise<Response> {
     return new Response('Método não permitido', { status: 405, headers: { Allow: 'GET, HEAD' } });
   }
 
+  const resposta = new Response(null, {
+    status: 302,
+    headers: { Location: destino(env), 'Cache-Control': 'no-store' },
+  });
+  if (request.method === 'HEAD') return resposta;
+
   const pedida = new URL(request.url).searchParams.get('origem') ?? '';
   const clique = {
     quando: new Date().toISOString(),
@@ -82,5 +91,5 @@ export async function onRequest(context: Ctx): Promise<Response> {
     context.waitUntil(registrar(env.AGENDAR_REGISTRO_URL, env.AGENDAR_REGISTRO_SECRET, clique));
   }
 
-  return new Response(null, { status: 302, headers: { Location: destino(env), 'Cache-Control': 'no-store' } });
+  return resposta;
 }

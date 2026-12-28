@@ -63,7 +63,8 @@ Depois de preencher, é preciso **publicar de novo** (são lidas no build).
 
 `/agendar` leva para a página de agendamento (302) e registra o clique, sem
 dado pessoal: só `quando`, `origem` (`site`, `ana`, `template` ou `outro`) e
-`user-agent`. Sempre sai uma linha `agendar_clique` no log do Cloudflare.
+`user-agent`. Todo GET gera uma linha `agendar_clique` no log do
+Cloudflare; HEAD (`curl -I`, robôs de verificação) redireciona sem contar.
 
 | Variável | Obrigatória? | Para quê |
 | --- | --- | --- |
