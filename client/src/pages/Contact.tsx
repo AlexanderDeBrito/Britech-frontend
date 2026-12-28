@@ -1,5 +1,6 @@
 import { Linkedin, Mail, MapPin } from 'lucide-react';
 import { PageHero } from '@/components/PageHero';
+import { AgendarAlternativa } from '@/components/AgendarCta';
 import { LeadForm } from '@/components/LeadForm';
 import { ContactBlock } from '@/components/Section';
 import { WhatsAppIcon, WhatsAppLink } from '@/components/WhatsAppLink';
@@ -22,6 +23,7 @@ export default function Contact() {
             <h2 className="mb-1.5 text-h3">Envie sua mensagem</h2>
             <p className="mb-6 text-sm text-muted-foreground">A resposta chega no seu WhatsApp.</p>
             <LeadForm formName="contato-topo" usePresets submitText="Enviar e agendar diagnóstico grátis" />
+            <AgendarAlternativa />
           </div>
         }
       >

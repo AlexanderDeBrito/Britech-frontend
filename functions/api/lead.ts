@@ -149,7 +149,7 @@ function buildLead(f: Fields, request: Request) {
 
 type Lead = ReturnType<typeof buildLead>;
 
-async function hmacHex(secret: string, body: string) {
+export async function hmacHex(secret: string, body: string) {
   const key = await crypto.subtle.importKey(
     'raw',
     new TextEncoder().encode(secret),

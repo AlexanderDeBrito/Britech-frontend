@@ -110,6 +110,13 @@ export function trackContact(origin: string) {
   if (TRACKING.ga4Id) window.gtag?.('event', 'contact', { method: 'whatsapp', origin, send_to: TRACKING.ga4Id });
 }
 
+/** Clique em "Agendar conversa" (abre a agenda em /agendar). */
+export function trackAgendar() {
+  if (!initPixels()) return;
+  window.fbq?.('trackCustom', 'agendar_clique', { content_name: 'site' });
+  if (TRACKING.ga4Id) window.gtag?.('event', 'agendar_clique', { origin: 'site', send_to: TRACKING.ga4Id });
+}
+
 const SENT_KEY = 'bt_leads_enviados';
 
 function alreadySent(eventId: string): boolean {

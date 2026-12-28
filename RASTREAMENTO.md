@@ -22,6 +22,8 @@ tudo antes de anunciar.
    `(código: M-lancamento-home)` = Meta, campanha "lancamento", página inicial.
    Letras: `G` Google Ads, `M` Meta, `ORG` busca orgânica, `REF` outro site,
    `DIR` acesso direto; outras fontes usam as 6 primeiras letras do `utm_source`.
+7. Cliques em "Agendar conversa" disparam `agendar_clique` (evento personalizado
+   na Meta e no GA4), origem `site`.
 
 **Nenhum pixel carrega antes do aceite no aviso de cookies (LGPD).** Sem
 aceite, o lead chega igual (e-mail/webhook), mas não vai para Meta e Google.
@@ -56,6 +58,24 @@ Depois de preencher, é preciso **publicar de novo** (são lidas no build).
 | `META_CAPI_TOKEN` | para CAPI | Token da API de Conversões. **Nunca no código nem no build.** Marque como "Encrypt". |
 | `META_PIXEL_ID` | para CAPI | O mesmo ID do pixel |
 | `META_TEST_EVENT_CODE` | só em teste | Faz os eventos aparecerem em "Testar eventos" no Gerenciador de Eventos. Apagar depois. |
+
+### Usadas só no servidor (`functions/agendar.ts`)
+
+`/agendar` leva para a página de agendamento (302) e registra o clique, sem
+dado pessoal: só `quando`, `origem` (`site`, `ana`, `template` ou `outro`) e
+`user-agent`. Todo GET gera uma linha `agendar_clique` no log do
+Cloudflare; HEAD (`curl -I`, robôs de verificação) redireciona sem contar.
+
+| Variável | Obrigatória? | Para quê |
+| --- | --- | --- |
+| `DOODLE_BOOKING_URL` | não | Página de agendamento (só `https://`). Sem ela, vale o endereço padrão do código. **Trocar de ferramenta de agenda é trocar esta variável no Cloudflare Pages.** |
+| `AGENDAR_REGISTRO_URL` | não | Endereço que recebe cada clique (POST JSON `{quando, origem, userAgent}`). Só vale junto com o segredo. |
+| `AGENDAR_REGISTRO_SECRET` | não | Assina o corpo: `X-Britech-Signature: sha256=<HMAC-SHA256 em hex>`. Marque como "Encrypt". |
+
+Falha nesse registro nunca atrasa nem quebra o redirect: só aparece
+`agendar_registro_falhou` no log.
+
+### Sem destino para o lead
 
 Sem nenhum destino configurado, `/api/lead` responde 200 e o lead segue
 apenas pelo WhatsApp que o formulário abre. Com destino configurado e todos

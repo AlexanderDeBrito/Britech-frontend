@@ -8,6 +8,7 @@
     "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview --host",
     "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
     "format": "prettier --write .",
     "build:client": "vite build",
     "prerender": "node scripts/prerender.mjs"

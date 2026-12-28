@@ -8,6 +8,7 @@ pnpm install
 pnpm dev      # servidor de desenvolvimento
 pnpm build    # build de produção + prerender das rotas
 pnpm check    # verificação de tipos
+pnpm test     # testes (node --test, Node 22.18 ou mais novo)
 ```
 
 ## Como o SEO funciona aqui
@@ -88,6 +89,13 @@ uma vez, fora do repositório:
 - criar/reivindicar o perfil no **Google Empresas** (Google Business Profile) com o
   mesmo nome, endereço e telefone que aparecem no rodapé — é o que faz a empresa
   aparecer nas buscas locais e no mapa.
+
+## Agendamento (`/agendar`)
+
+O botão "Agendar conversa" aponta para `/agendar`, uma função do Cloudflare
+(`functions/agendar.ts`) que redireciona para a página de agendamento. Para
+trocar de ferramenta de agenda, troque `DOODLE_BOOKING_URL` no Cloudflare Pages;
+as variáveis estão em [RASTREAMENTO.md](RASTREAMENTO.md).
 
 ## Variáveis de ambiente
 

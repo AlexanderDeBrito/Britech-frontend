@@ -78,6 +78,9 @@ export const ROUTES = {
   privacidade: '/privacidade/',
 } as const;
 
+/** Agendamento: função do Cloudflare (functions/agendar.ts), não é rota do React. */
+export const AGENDAR_URL = '/agendar?origem=site';
+
 export const LUME_URL = 'https://lume.britechsolucoes.com';
 
 /** Escudo IA: página própria, publicada fora deste projeto, no mesmo domínio. */
