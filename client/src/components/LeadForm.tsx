@@ -287,7 +287,7 @@ export function LeadForm({
             )}
 
             <div className="mt-1">
-              <Button type="submit" size="lg" className="w-full" disabled={status === 'sending'}>
+              <Button type="submit" size="lg" className="w-full whitespace-normal leading-tight" disabled={status === 'sending'}>
                 {status === 'sending' ? (
                   <>
                     <Loader2 size={18} className="animate-spin" aria-hidden="true" />
